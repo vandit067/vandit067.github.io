@@ -1,1684 +1,1347 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="cyber">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vanditkumar Patel | Senior Android Developer</title>
-  <meta name="description" content="Vanditkumar Patel — Senior Android Developer with 15+ years building high-performance Android apps for millions of users at Comcast and Elsevier. Kotlin, Jetpack Compose, clean architecture." />
-  <meta name="author" content="Vanditkumar Patel" />
+  <title>Vanditkumar Patel | Senior Android Developer &amp; Tooling Architect</title>
+  <meta name="description" content="Senior Android Developer based in Philadelphia, PA with 15+ years of experience building high-performance Kotlin and Jetpack Compose applications, Clean Architecture systems, release stability pipelines, and AI-assisted developer tooling." />
   <link rel="canonical" href="https://vandit067.github.io/" />
-  <meta name="theme-color" content="#080D1A" />
-
-  <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vandit067.github.io/" />
-  <meta property="og:site_name" content="Vanditkumar Patel" />
-  <meta property="og:title" content="Vanditkumar Patel | Senior Android Developer" />
-  <meta property="og:description" content="15+ years building high-performance Android apps for millions of users at Comcast and Elsevier. Kotlin, Jetpack Compose, clean architecture." />
+  <meta property="og:title" content="Vanditkumar Patel | Senior Android Developer &amp; Tooling Architect" />
+  <meta property="og:description" content="15+ years building high-scale Kotlin and Jetpack Compose apps (10M+ downloads), release stability telemetry, and AI-assisted developer tooling." />
   <meta property="og:image" content="https://vandit067.github.io/og-image.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Vanditkumar Patel — Senior Android Developer" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vanditkumar Patel | Senior Android Developer" />
-  <meta name="twitter:description" content="15+ years building high-performance Android apps for millions of users at Comcast and Elsevier. Kotlin, Jetpack Compose, clean architecture." />
+  <meta name="twitter:title" content="Vanditkumar Patel | Senior Android Developer &amp; Tooling Architect" />
+  <meta name="twitter:description" content="Kotlin · Jetpack Compose · Clean Architecture · Release Stability &amp; AI Tooling" />
   <meta name="twitter:image" content="https://vandit067.github.io/og-image.png" />
-
-  <!-- Inline SVG favicon: "VP" monogram on the site's background color -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080D1A'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='30' font-weight='bold' text-anchor='middle' fill='%233B82F6'%3EVP%3C/text%3E%3C/svg%3E" />
-
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%23060913' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='22' fill='%23f8fafc'%3EVP%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <style>
-    /* ══════════════════════════════════════
-       RESET & VARIABLES
-    ══════════════════════════════════════ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root,
+    [data-theme="cyber"] {
+      --bg-base: #060913;
+      --nav-bg: rgba(6, 9, 19, 0.88);
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --bg-surface-hover: rgba(22, 33, 58, 0.92);
+      --terminal-bg: rgba(9, 14, 28, 0.96);
+      --tag-bg: rgba(30, 41, 59, 0.82);
+      --tag-text: #cbd5e1;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.42);
+      --text-primary: #f8fafc;
+      --text-secondary: #a4b2c5;
+      --text-muted: #64748b;
+      --accent-1: #38bdf8;
+      --accent-2: #34d399;
+      --accent-3: #818cf8;
+      --cta-text: #060913;
+      --orb-1: #0284c7;
+      --orb-2: #10b981;
+      --orb-3: #6366f1;
+      --orb-opacity: 0.24;
+      --grid-dot: rgba(148, 163, 184, 0.16);
+      --spotlight: rgba(56, 189, 248, 0.11);
+      --pill-bg: rgba(52, 211, 153, 0.12);
+      --pill-border: rgba(52, 211, 153, 0.34);
+      --badge-bg: rgba(56, 189, 248, 0.14);
+    }
+
+    [data-theme="emerald"] {
+      --bg-base: #040d0a;
+      --nav-bg: rgba(4, 13, 10, 0.9);
+      --bg-surface: rgba(9, 28, 22, 0.74);
+      --bg-surface-hover: rgba(13, 40, 31, 0.94);
+      --terminal-bg: rgba(5, 18, 14, 0.96);
+      --tag-bg: rgba(16, 48, 38, 0.84);
+      --tag-text: #d1fae5;
+      --border-subtle: rgba(52, 211, 153, 0.18);
+      --border-glow: rgba(16, 185, 129, 0.45);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+      --accent-1: #10b981;
+      --accent-2: #a3e635;
+      --accent-3: #2dd4bf;
+      --cta-text: #040d0a;
+      --orb-1: #059669;
+      --orb-2: #65a30d;
+      --orb-3: #0d9488;
+      --orb-opacity: 0.25;
+      --grid-dot: rgba(52, 211, 153, 0.18);
+      --spotlight: rgba(16, 185, 129, 0.12);
+      --pill-bg: rgba(16, 185, 129, 0.14);
+      --pill-border: rgba(16, 185, 129, 0.35);
+      --badge-bg: rgba(16, 185, 129, 0.15);
+    }
+
+    [data-theme="amber"] {
+      --bg-base: #120914;
+      --nav-bg: rgba(18, 9, 20, 0.9);
+      --bg-surface: rgba(34, 17, 38, 0.74);
+      --bg-surface-hover: rgba(48, 24, 54, 0.94);
+      --terminal-bg: rgba(22, 10, 26, 0.96);
+      --tag-bg: rgba(56, 28, 62, 0.84);
+      --tag-text: #fde68a;
+      --border-subtle: rgba(251, 191, 36, 0.2);
+      --border-glow: rgba(251, 191, 36, 0.44);
+      --text-primary: #fffbeb;
+      --text-secondary: #fde68a;
+      --text-muted: #fbbf24;
+      --accent-1: #fbbf24;
+      --accent-2: #fb7185;
+      --accent-3: #c084fc;
+      --cta-text: #120914;
+      --orb-1: #d97706;
+      --orb-2: #e11d48;
+      --orb-3: #9333ea;
+      --orb-opacity: 0.24;
+      --grid-dot: rgba(251, 191, 36, 0.17);
+      --spotlight: rgba(251, 191, 36, 0.12);
+      --pill-bg: rgba(251, 191, 36, 0.14);
+      --pill-border: rgba(251, 191, 36, 0.36);
+      --badge-bg: rgba(251, 191, 36, 0.15);
+    }
+
+    [data-theme="daylight"] {
+      --bg-base: #f8fafc;
+      --nav-bg: rgba(248, 250, 252, 0.92);
+      --bg-surface: rgba(255, 255, 255, 0.92);
+      --bg-surface-hover: rgba(255, 255, 255, 0.99);
+      --terminal-bg: #0f172a;
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-glow: rgba(2, 132, 199, 0.38);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-1: #0284c7;
+      --accent-2: #059669;
+      --accent-3: #4f46e5;
+      --cta-text: #ffffff;
+      --orb-1: #7dd3fc;
+      --orb-2: #6ee7b7;
+      --orb-3: #a5b4fc;
+      --orb-opacity: 0.42;
+      --grid-dot: rgba(15, 23, 42, 0.12);
+      --spotlight: rgba(2, 132, 199, 0.09);
+      --pill-bg: rgba(5, 150, 105, 0.1);
+      --pill-border: rgba(5, 150, 105, 0.28);
+      --badge-bg: rgba(2, 132, 199, 0.1);
+    }
 
     :root {
-      --bg:        #080D1A;
-      --surface:   #0E1627;
-      --card:      #141F35;
-      --border:    #1E2D47;
-      --blue:      #3B82F6;
-      --purple:    #8B5CF6;
-      --cyan:      #22D3EE;
-      --green:     #10B981;
-      --text:      #F1F5F9;
-      --muted:     #94A3B8;
-      --radius:    12px;
-      --nav-h:     64px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --mouse-x: 50vw;
+      --mouse-y: 30vh;
     }
 
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
       overflow-x: hidden;
+      line-height: 1.65;
+      background-color: var(--bg-base);
     }
 
-    a { color: inherit; text-decoration: none; }
-    img { display: block; }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--accent-1); outline-offset: 3px; }
 
-    /* visible to screen readers only */
     .sr-only {
       position: absolute;
-      width: 1px; height: 1px;
-      padding: 0; margin: -1px;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
       overflow: hidden;
-      clip-path: inset(50%);
+      clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
     }
 
-    /* ══════════════════════════════════════
-       SCROLLBAR
-    ══════════════════════════════════════ */
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
-
-    /* ══════════════════════════════════════
-       NAVBAR
-    ══════════════════════════════════════ */
-    nav {
+    .bg-canvas {
       position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--nav-h);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 5%;
-      z-index: 1000;
-      background: rgba(8,13,26,0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.3s;
-    }
-    .nav-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      padding: 8px 20px;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      border-radius: 50px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #fff !important;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
-
-    /* hamburger */
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: 0; color: inherit; }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
-    .hamburger:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 2px; }
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: var(--nav-h);
-      left: 0; right: 0;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 1.5rem 5%;
-      z-index: 999;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { font-size: 1rem; font-weight: 500; color: var(--muted); }
-    .mobile-menu a:hover { color: var(--text); }
-
-    @media (max-width: 768px) {
-      .nav-links, .nav-cta { display: none; }
-      .hamburger { display: flex; }
-    }
-
-    /* ══════════════════════════════════════
-       HERO
-    ══════════════════════════════════════ */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+      inset: 0;
+      z-index: 0;
       overflow: hidden;
-      padding: calc(var(--nav-h) + 2rem) 5% 4rem;
+      pointer-events: none;
     }
 
-    /* animated gradient orbs */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 40%, transparent 100%);
+    }
+
+    .bg-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(680px circle at var(--mouse-x) var(--mouse-y), var(--spotlight), transparent 65%);
+    }
+
     .orb {
       position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.18;
-      animation: float 8s ease-in-out infinite;
-    }
-    .orb-1 { width: 600px; height: 600px; background: var(--blue); top: -100px; left: -150px; animation-delay: 0s; }
-    .orb-2 { width: 500px; height: 500px; background: var(--purple); bottom: -100px; right: -100px; animation-delay: 3s; }
-    .orb-3 { width: 300px; height: 300px; background: var(--cyan); top: 40%; left: 60%; animation-delay: 6s; }
-
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50%       { transform: translate(20px, -20px) scale(1.05); }
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: var(--orb-opacity);
+      transition: background 0.5s ease, opacity 0.4s ease;
     }
 
-    /* Animating a large blur radius is one of the most expensive things to
-       composite on a mobile GPU, and these sit on the first paint. */
-    @media (max-width: 768px) {
-      .orb { animation: none; filter: blur(60px); }
-      .orb-3 { display: none; }
+    .orb-1 {
+      width: min(520px, 75vw);
+      height: min(520px, 75vw);
+      top: -120px;
+      left: -80px;
+      background: radial-gradient(circle, var(--orb-1), transparent 70%);
+      animation: floatOrb1 22s ease-in-out infinite alternate;
     }
 
-    .hero-inner {
-      max-width: 900px;
-      text-align: center;
-      position: relative;
-      z-index: 2;
+    .orb-2 {
+      width: min(460px, 70vw);
+      height: min(460px, 70vw);
+      top: 22%;
+      right: -100px;
+      background: radial-gradient(circle, var(--orb-2), transparent 70%);
+      animation: floatOrb2 26s ease-in-out infinite alternate;
     }
-    .hero-badge {
+
+    .orb-3 {
+      width: min(540px, 80vw);
+      height: min(540px, 80vw);
+      bottom: -140px;
+      left: 22%;
+      background: radial-gradient(circle, var(--orb-3), transparent 70%);
+      animation: floatOrb3 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      to { transform: translate3d(95px, 70px, 0) scale(1.12); }
+    }
+    @keyframes floatOrb2 {
+      to { transform: translate3d(-105px, 85px, 0) scale(1.08); }
+    }
+    @keyframes floatOrb3 {
+      to { transform: translate3d(75px, -80px, 0) scale(1.14); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .pulse-dot, .typewriter-cursor { animation: none !important; }
+      .bg-spotlight { display: none; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-1), var(--accent-3));
+      z-index: 120;
+    }
+
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(59,130,246,0.12);
-      border: 1px solid rgba(59,130,246,0.3);
-      border-radius: 50px;
-      padding: 6px 16px;
-      font-size: 0.8rem;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.98rem;
+      min-height: 44px;
+      flex: 0 0 auto;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--pill-bg), var(--badge-bg));
+      border: 1px solid var(--border-glow);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-1);
+      flex-shrink: 0;
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    nav.nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.88rem;
       font-weight: 500;
-      color: var(--cyan);
-      margin-bottom: 1.5rem;
-      animation: fadeDown 0.7s ease both;
-    }
-    .badge-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-
-    .hero-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.8rem, 7vw, 5rem);
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 0.75rem;
-      animation: fadeDown 0.8s ease 0.1s both;
-    }
-    .hero-name span {
-      background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 60%, var(--cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      padding: 0.35rem 0.2rem;
+      transition: color 0.2s ease;
     }
 
-    .hero-role {
-      font-size: clamp(1.1rem, 3vw, 1.4rem);
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-      animation: fadeDown 0.8s ease 0.2s both;
-      min-height: 2rem;
-    }
-    #typewriter { color: var(--cyan); font-weight: 600; }
-    .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--cyan); margin-left: 2px; animation: blink 0.8s infinite; vertical-align: text-bottom; }
-    @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+    nav.nav-links a:hover { color: var(--text-primary); }
 
-    .hero-desc {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.7;
-      animation: fadeDown 0.8s ease 0.3s both;
-    }
-
-    .hero-btns {
+    .nav-controls {
       display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      animation: fadeDown 0.8s ease 0.4s both;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 0 0 auto;
     }
-    /* Three buttons wrap to an orphaned 2+1 between ~481px and ~530px, so
-       stack them before that band rather than at the usual 480px breakpoint. */
-    @media (max-width: 560px) {
-      .hero-btns { flex-direction: column; }
-      .btn-primary, .btn-secondary { width: 100%; text-align: center; }
-    }
-    .btn-primary {
-      padding: 13px 32px;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: #fff;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 20px rgba(59,130,246,0.35);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,0.5); }
-    .btn-secondary {
-      padding: 13px 32px;
-      border: 1.5px solid var(--border);
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text);
-      transition: border-color 0.2s, background 0.2s, transform 0.2s;
-      background: transparent;
-    }
-    .btn-secondary:hover { border-color: var(--blue); background: rgba(59,130,246,0.08); transform: translateY(-2px); }
 
-    .hero-stats {
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.26rem 0.4rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .theme-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-btn:hover { transform: scale(1.12); }
+    .theme-btn.active { border-color: var(--text-primary); transform: scale(1.08); }
+    .theme-btn[data-set-theme="cyber"] { background: linear-gradient(135deg, #060913 45%, #38bdf8 55%); }
+    .theme-btn[data-set-theme="emerald"] { background: linear-gradient(135deg, #040d0a 45%, #10b981 55%); }
+    .theme-btn[data-set-theme="amber"] { background: linear-gradient(135deg, #120914 45%, #fbbf24 55%); }
+    .theme-btn[data-set-theme="daylight"] { background: linear-gradient(135deg, #f8fafc 45%, #0284c7 55%); }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      padding: 0.5rem 1.25rem 1.15rem;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
       display: flex;
-      justify-content: center;
-      gap: 3rem;
-      margin-top: 4rem;
-      animation: fadeDown 0.8s ease 0.5s both;
-      flex-wrap: wrap;
-    }
-    .stat { text-align: center; }
-    .stat-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-16px); }
-      to   { opacity: 1; transform: translateY(0); }
+      align-items: center;
+      min-height: 46px;
+      padding: 0.6rem 0.4rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    /* ══════════════════════════════════════
-       SECTION COMMONS
-    ══════════════════════════════════════ */
-    section { padding: 6rem 5%; }
-    .section-label {
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem 5rem;
+    }
+
+    .hero {
+      padding: clamp(2.5rem, 5.5vw, 4.75rem) 0 2.25rem;
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 2rem;
+      align-items: center;
+      scroll-margin-top: 6rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.36rem 0.88rem;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--accent-2);
+      font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 0.5rem;
+      margin-bottom: 1.1rem;
     }
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      animation: pulseRing 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 var(--pill-border); }
+      70% { box-shadow: 0 0 0 9px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    .hero h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(2.15rem, 4.8vw, 3.55rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .typewriter-line {
+      min-height: 2.2rem;
+      font-size: clamp(1.12rem, 2.3vw, 1.45rem);
       font-weight: 700;
-      margin-bottom: 1rem;
-    }
-    .section-subtitle {
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 560px;
-      margin-bottom: 3rem;
-      line-height: 1.7;
-    }
-    .container { max-width: 1100px; margin: 0 auto; }
-
-    /* scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* ══════════════════════════════════════
-       ABOUT
-    ══════════════════════════════════════ */
-    #about { background: var(--surface); }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 4rem;
+      margin: 0 0 1rem;
+      display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 0.25rem;
     }
-    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
-    .about-avatar-wrap {
+
+    .typewriter-text {
+      background: linear-gradient(120deg, var(--accent-1) 15%, var(--accent-2) 65%, var(--accent-3) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.2em;
+      background: var(--accent-1);
+      border-radius: 2px;
+      animation: blinkCursor 0.9s steps(1, end) infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-sub {
+      font-size: clamp(0.96rem, 1.5vw, 1.06rem);
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 0 1.65rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      border: none;
+      color: var(--cta-text);
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px var(--border-glow);
+    }
+
+    .btn-secondary {
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-glow);
+      background: var(--bg-surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .avatar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 1.4rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
-    }
-    .avatar-ring {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      padding: 3px;
-      flex-shrink: 0;
-    }
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      background: linear-gradient(135deg, #0E1627, #141F35);
-    }
-    .avatar-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-    .about-links { display: flex; gap: 1rem; }
-    .about-link {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .about-link:hover { border-color: var(--blue); color: var(--blue); }
-    .about-text p { color: var(--muted); font-size: 0.97rem; line-height: 1.75; margin-bottom: 1rem; }
-    .highlight-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-    @media (max-width: 480px) { .highlight-cards { grid-template-columns: 1fr; } }
-    .hcard {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
       text-align: center;
-      transition: border-color 0.2s;
+      gap: 0.9rem;
     }
-    .hcard:hover { border-color: var(--blue); }
-    .hcard-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--blue);
-    }
-    .hcard-label { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
 
-    /* ══════════════════════════════════════
-       SKILLS
-    ══════════════════════════════════════ */
-    #skills { background: var(--bg); }
-    .skills-grid {
+    .avatar-ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
+      place-items: center;
     }
-    .skill-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+
+    .avatar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: conic-gradient(from 0deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+      padding: 3px;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
     }
-    .skill-card:hover {
-      border-color: var(--blue);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(59,130,246,0.12);
-    }
-    .skill-card-header {
+
+    .avatar-core {
+      width: 98px;
+      height: 98px;
+      border-radius: 999px;
+      background: var(--terminal-bg);
+      border: 1px solid var(--border-subtle);
       display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 1rem;
-    }
-    .skill-icon {
-      width: 36px; height: 36px;
-      border-radius: 8px;
-      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
-    }
-    .skill-card-title { font-weight: 600; font-size: 0.95rem; }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tag {
-      background: rgba(59,130,246,0.1);
-      border: 1px solid rgba(59,130,246,0.2);
-      border-radius: 50px;
-      padding: 3px 10px;
-      font-size: 0.76rem;
-      color: var(--cyan);
-      font-weight: 500;
+      gap: 0.1rem;
     }
 
-    /* ══════════════════════════════════════
-       EXPERIENCE
-    ══════════════════════════════════════ */
-    #experience { background: var(--surface); }
-    .timeline { position: relative; padding-left: 2rem; }
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 8px;
-      bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--blue), var(--purple), transparent);
+    .avatar-monogram {
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
     }
+
+    .avatar-subtag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .avatar-name { margin: 0; font-size: 1.08rem; font-weight: 700; }
+    .avatar-loc { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--text-secondary); }
+
+    .avatar-quick-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .avatar-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 38px;
+      padding: 0.4rem 0.65rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: var(--tag-bg);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .avatar-link:hover { border-color: var(--border-glow); transform: translateY(-1px); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.05rem 1.15rem;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .stat-card:hover { border-color: var(--border-glow); transform: translateY(-2px); }
+    .stat-value { font-size: clamp(1.35rem, 2.4vw, 1.65rem); font-weight: 800; letter-spacing: -0.02em; }
+    .stat-label { font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.12rem; }
+    section.block { padding-top: clamp(3.4rem, 6vw, 4.6rem); scroll-margin-top: 5.5rem; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.55rem;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-1);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.48rem, 3vw, 1.88rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc { color: var(--text-secondary); font-size: 0.92rem; max-width: 560px; margin: 0; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: 1.15rem;
+    }
+
+    .glass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.35rem;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-glow);
+      background: var(--bg-surface-hover);
+    }
+
+    .about-text p { margin: 0 0 0.9rem; color: var(--text-secondary); font-size: 0.94rem; }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .callout-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .callout-list li {
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .callout-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .callout-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--accent-1); background: var(--badge-bg); padding: 0.14rem 0.5rem; border-radius: 6px; margin-bottom: 0.25rem; }
+    .callout-title { display: block; color: var(--text-primary); font-weight: 700; font-size: 0.92rem; margin-bottom: 0.12rem; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1.1rem;
+    }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.55rem; }
+    .card-title { margin: 0; font-size: 1.03rem; font-weight: 700; }
+    .badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.18rem 0.55rem; border-radius: 999px; background: var(--badge-bg); color: var(--accent-1); border: 1px solid var(--border-glow); white-space: nowrap; flex-shrink: 0; }
+    .card-body { color: var(--text-secondary); font-size: 0.89rem; margin: 0 0 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+    .tag { font-size: 0.74rem; padding: 0.22rem 0.58rem; border-radius: 7px; background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--border-subtle); }
+    .store-link { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.85rem; font-size: 0.82rem; font-weight: 600; color: var(--accent-1); text-decoration: none; }
+    .store-link:hover { text-decoration: underline; }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      border-left: 2px solid var(--border-glow);
+      padding-left: 1.25rem;
+      margin-left: 0.45rem;
+    }
+
     .timeline-item {
       position: relative;
-      margin-bottom: 2.5rem;
-      padding-left: 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      backdrop-filter: blur(12px);
     }
+
     .timeline-item::before {
-      content: '';
+      content: "";
       position: absolute;
-      left: -2rem;
-      top: 8px;
-      width: 12px;
-      height: 12px;
+      left: -1.66rem;
+      top: 1.4rem;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background: var(--blue);
-      border: 2px solid var(--bg);
-      box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
+      background: var(--accent-1);
+      border: 2px solid var(--bg-base);
+      box-shadow: 0 0 0 3px var(--badge-bg);
     }
-    .timeline-header {
+
+    .role-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4rem; }
+    .role-title { font-size: 1rem; font-weight: 700; margin: 0; }
+    .role-company { color: var(--accent-2); font-weight: 600; }
+    .role-date { font-family: var(--font-mono); font-size: 0.77rem; color: var(--text-muted); }
+    .role-bullets { margin: 0.4rem 0 0; padding-left: 1.15rem; color: var(--text-secondary); font-size: 0.89rem; }
+    .role-bullets li + li { margin-top: 0.32rem; }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+      padding: 0.2rem 0.1rem 0.35rem;
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      min-height: 42px;
+      padding: 0.48rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text-primary); border-color: var(--border-glow); }
+    .tab-btn.active { background: var(--badge-bg); border-color: var(--accent-1); color: var(--accent-1); }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.35rem;
+      backdrop-filter: blur(14px);
+      margin-bottom: 1.4rem;
+    }
+
+    .tab-panel.active { display: block; animation: fadePanel 0.22s ease; }
+    @keyframes fadePanel { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .pipeline-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.8rem 0 0.9rem; font-family: var(--font-mono); font-size: 0.77rem; }
+    .flow-node { padding: 0.38rem 0.72rem; border-radius: 8px; background: var(--tag-bg); border: 1px solid var(--border-glow); }
+    .flow-arrow { color: var(--accent-2); font-weight: 700; }
+
+    .contact-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: clamp(1.35rem, 3vw, 2.1rem);
+      backdrop-filter: blur(14px);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.5rem;
-      margin-bottom: 0.4rem;
-    }
-    .timeline-role { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; }
-    .timeline-badge {
-      background: rgba(59,130,246,0.12);
-      border: 1px solid rgba(59,130,246,0.25);
-      border-radius: 50px;
-      padding: 3px 12px;
-      font-size: 0.78rem;
-      color: var(--blue);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .timeline-company { color: var(--cyan); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.6rem; }
-    .timeline-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
-    .timeline-desc ul { padding-left: 1.2rem; margin-top: 0.4rem; }
-    .timeline-desc li { margin-bottom: 0.3rem; }
-    .timeline-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
-    .tl-tag {
-      background: rgba(139,92,246,0.1);
-      border: 1px solid rgba(139,92,246,0.2);
-      border-radius: 50px;
-      padding: 2px 10px;
-      font-size: 0.73rem;
-      color: var(--purple);
-      font-weight: 500;
+      align-items: center;
+      gap: 1.4rem;
     }
 
-    /* ══════════════════════════════════════
-       PROJECTS / APPS
-    ══════════════════════════════════════ */
-    #projects { background: var(--bg); }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-    }
-    .project-card:hover {
-      border-color: var(--purple);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(139,92,246,0.15);
-    }
-    .project-header { display: flex; align-items: center; gap: 10px; }
-    .project-icon {
-      width: 44px; height: 44px;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      flex-shrink: 0;
-    }
-    .project-name { font-weight: 600; font-size: 1rem; }
-    .project-company { font-size: 0.8rem; color: var(--muted); }
-    .project-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.65; flex: 1; }
-    /* Text-only cards in the Tools section — no Play Store link to anchor the
-       bottom, so the tag row closes the card instead. */
-    .tool-card:hover { border-color: var(--cyan); box-shadow: 0 8px 30px rgba(34,211,238,0.14); }
-    .tool-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.25rem; }
-    /* Group heading inside a section, above a projects-grid */
-    .group-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text);
-      margin: 0 0 1rem;
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .group-label + .projects-grid { margin-bottom: 2.75rem; }
-    .group-note { font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      color: var(--blue);
+    .contact-meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1.3rem; margin-top: 0.7rem; font-size: 0.88rem; color: var(--text-secondary); }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      max-width: min(28rem, calc(100vw - 2.5rem));
+      background: var(--terminal-bg);
+      color: #f8fafc;
+      border: 1px solid var(--accent-2);
+      padding: 0.72rem 1.05rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
       font-weight: 500;
-      border: 1px solid rgba(59,130,246,0.3);
-      border-radius: 6px;
-      padding: 6px 14px;
-      width: fit-content;
-      transition: background 0.2s, border-color 0.2s;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 200;
     }
-    .project-link:hover { background: rgba(59,130,246,0.1); border-color: var(--blue); }
 
-    /* ══════════════════════════════════════
-       CONTACT
-    ══════════════════════════════════════ */
-    #contact { background: var(--surface); }
-    .contact-inner {
-      max-width: 680px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .contact-inner .section-subtitle { margin: 0 auto 2.5rem; }
-    .contact-cards {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-    .contact-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem 2rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      min-width: 180px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .contact-card:hover { border-color: var(--blue); transform: translateY(-3px); }
-    .contact-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-color: var(--blue); }
-    .contact-card-icon { font-size: 1.5rem; }
-    .contact-card-label { font-size: 0.75rem; color: var(--muted); }
-    .contact-card-value { font-size: 0.9rem; font-weight: 500; color: var(--text); }
-    .contact-cta {
-      display: inline-block;
-      padding: 14px 40px;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 1rem;
-      color: #fff;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 20px rgba(59,130,246,0.35);
-    }
-    .contact-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,0.5); }
+    .toast-msg.show { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ══════════════════════════════════════
-       FOOTER
-    ══════════════════════════════════════ */
     footer {
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      padding: 2rem 5%;
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border-subtle);
+      padding: 2.1rem 1.25rem;
       text-align: center;
-      color: var(--muted);
+      color: var(--text-muted);
       font-size: 0.85rem;
     }
-    footer span { color: var(--blue); }
 
-    /* ══════════════════════════════════════
-       DIVIDER
-    ══════════════════════════════════════ */
-    .gradient-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
-      opacity: 0.4;
+    footer p { margin: 0; }
+    footer a { color: var(--accent-1); text-decoration: none; }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; }
+      .avatar-card { max-width: 520px; width: 100%; justify-self: center; }
+      .about-grid { grid-template-columns: 1fr; }
+      nav.nav-links { display: none; }
+      .menu-toggle { display: flex; }
     }
 
-    /* ══════════════════════════════════════
-       RESPONSIVE — TABLET (≤ 900px)
-    ══════════════════════════════════════ */
-    @media (max-width: 900px) {
-      .about-grid { gap: 2.5rem; }
-      .hero-stats { gap: 2rem; }
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 640px) {
+      main { padding-right: 1rem; padding-left: 1rem; }
+      .nav-inner { padding-right: 1rem; padding-left: 1rem; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-actions .btn-primary, .hero-actions .btn-secondary { flex: 1 1 auto; }
+      .timeline { padding-left: 1rem; margin-left: 0.3rem; }
+      .timeline-item { padding: 1.05rem 1.15rem; }
+      .timeline-item::before { left: -1.42rem; }
     }
 
-    /* ══════════════════════════════════════
-       RESPONSIVE — MOBILE (≤ 768px)
-    ══════════════════════════════════════ */
-    @media (max-width: 768px) {
-      section { padding: 5rem 6%; }
-
-      /* Hero */
-      #hero { padding: calc(var(--nav-h) + 1.5rem) 6% 3rem; }
-      .hero-stats {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
-        margin-top: 2.5rem;
-        width: 100%;
-        max-width: 320px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .stat-num { font-size: 1.6rem; }
-      .hero-btns { gap: 0.75rem; }
-
-      /* Skills */
-      .skills-grid { grid-template-columns: 1fr; }
-
-      /* Projects */
-      .projects-grid { grid-template-columns: 1fr; }
-
-      /* Timeline */
-      .timeline { padding-left: 1.5rem; }
-      .timeline-item { padding-left: 0.75rem; }
-      .timeline-item::before { left: -1.5rem; width: 10px; height: 10px; top: 9px; }
-      .timeline-header { flex-direction: column; gap: 0.3rem; }
-      .timeline-badge { align-self: flex-start; }
-      .timeline-role { font-size: 0.95rem; }
-
-      /* Contact */
-      .contact-cards { flex-direction: column; align-items: stretch; }
-      .contact-card { min-width: unset; width: 100%; padding: 1rem 1.25rem; }
-
-      /* About */
-      .about-links { flex-wrap: wrap; justify-content: center; }
-      .avatar-ring { width: 160px; height: 160px; }
-      .highlight-cards { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 420px) {
+      .brand > span:last-child { display: none; }
     }
 
-    /* ══════════════════════════════════════
-       RESPONSIVE — SMALL MOBILE (≤ 480px)
-    ══════════════════════════════════════ */
-    @media (max-width: 480px) {
-      section { padding: 4rem 5%; }
-
-      /* Nav */
-      .nav-logo { font-size: 1rem; }
-
-      /* Hero */
-      .hero-desc { font-size: 0.9rem; }
-      .hero-badge { font-size: 0.72rem; padding: 5px 12px; }
-      /* Stacking itself is handled by the ≤560px block near .hero-btns. */
-      .btn-primary, .btn-secondary { padding: 11px 24px; font-size: 0.875rem; }
-
-      /* Sections */
-      .section-title { font-size: 1.6rem; }
-      .section-subtitle { font-size: 0.9rem; }
-
-      /* Timeline */
-      .timeline { padding-left: 1.25rem; }
-      .timeline-item::before { left: -1.25rem; }
-      .timeline-desc { font-size: 0.85rem; }
-      .timeline-tags { gap: 4px; }
-      .tl-tag { font-size: 0.7rem; padding: 2px 8px; }
-
-      /* Skills */
-      .tag { font-size: 0.72rem; padding: 2px 8px; }
-
-      /* Projects */
-      .project-card { padding: 1.25rem; }
-
-      /* About */
-      .highlight-cards { grid-template-columns: 1fr; }
-      .about-links { gap: 0.6rem; }
-      .about-link { padding: 7px 12px; font-size: 0.8rem; }
-
-      /* Contact */
-      .contact-cta { padding: 12px 28px; font-size: 0.9rem; }
-
-      /* Footer */
-      footer { font-size: 0.78rem; }
-    }
-
-    /* ══════════════════════════════════════
-       RESPONSIVE — VERY SMALL (≤ 360px)
-    ══════════════════════════════════════ */
-    @media (max-width: 360px) {
-      .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-      .stat-num { font-size: 1.4rem; }
-      .stat-label { font-size: 0.72rem; }
-      .timeline { padding-left: 1rem; }
-      .timeline-item::before { left: -1rem; width: 8px; height: 8px; }
-    }
-
-    /* ══════════════════════════════════════
-       REDUCED MOTION
-    ══════════════════════════════════════ */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .orb { animation: none; }
-      .cursor { display: none; }
-      /* .reveal elements are shown by JS in this mode, but keep them visible
-         even if the observer never fires. */
-      .reveal { opacity: 1 !important; transform: none !important; }
+    @media (max-width: 380px) {
+      .nav-inner { padding: 0.65rem 0.9rem; }
+      main { padding: 0 0.9rem 4rem; }
+      .theme-switcher { gap: 0.18rem; padding: 0.22rem 0.28rem; }
+      .theme-btn { width: 21px; height: 21px; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-spotlight"></div>
+  </div>
 
-<!-- ═══════════════════════════════ NAVBAR ══════════════════════════════ -->
-<nav>
-  <div class="nav-logo">VP</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Apps</a></li>
-    <li><a href="#tools">Tools</a></li>
-    <li><a href="#contact" class="nav-cta">Contact</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<div class="mobile-menu" id="mobile-menu">
-  <a href="#about" class="mobile-link">About</a>
-  <a href="#skills" class="mobile-link">Skills</a>
-  <a href="#experience" class="mobile-link">Experience</a>
-  <a href="#projects" class="mobile-link">Apps</a>
-  <a href="#tools" class="mobile-link">Tools</a>
-  <a href="#contact" class="mobile-link">Contact</a>
-</div>
-
-<!-- ═══════════════════════════════ HERO ════════════════════════════════ -->
-<section id="hero">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
-  <div class="hero-inner">
-    <div class="hero-badge">
-      <div class="badge-dot"></div>
-      Android &middot; Kotlin &middot; Jetpack Compose
-    </div>
-
-    <h1 class="hero-name">
-      Vanditkumar<br/><span>Patel</span>
-    </h1>
-
-    <p class="hero-role">
-      <!-- Static text for screen readers; the animated version rewrites itself
-           constantly and would otherwise be re-announced on every keystroke. -->
-      <span class="sr-only">Senior Android Developer</span>
-      <span id="typewriter" aria-hidden="true"></span><span class="cursor" aria-hidden="true"></span>
-    </p>
-
-    <p class="hero-desc">
-      15+ years building high-performance Android applications for millions of users at Comcast, Elsevier, and beyond.
-      Expert in Kotlin, Jetpack Compose, and clean architecture — the engineer teams rely on for <strong style="color:var(--cyan)">architecture decisions</strong>, code review, and mentoring.
-    </p>
-
-    <div class="hero-btns">
-      <a href="#contact" class="btn-primary">Get In Touch</a>
-      <a href="https://www.linkedin.com/in/vanditkumarpatel/" target="_blank" rel="noopener" class="btn-secondary">
-        &#128188; LinkedIn
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Vanditkumar Patel, home">
+        <span class="brand-badge">VP</span>
+        <span>Vanditkumar Patel</span>
       </a>
-      <a href="https://github.com/vandit067" target="_blank" rel="noopener" class="btn-secondary">
-        &#128187; GitHub
-      </a>
-    </div>
-
-    <div class="hero-stats">
-      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
-      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Companies</div></div>
-      <div class="stat"><div class="stat-num">10M+</div><div class="stat-label">App Downloads</div></div>
-      <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Apps Shipped</div></div>
-    </div>
-  </div>
-</section>
-
-<div class="gradient-divider"></div>
-
-<!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
-<section id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-avatar-wrap reveal">
-        <div class="avatar-ring">
-          <div class="avatar-inner">
-            <img src="https://avatars.githubusercontent.com/u/11062076?v=4&amp;s=400" alt="Vanditkumar Patel" width="400" height="400" loading="lazy" decoding="async" />
-          </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#apps">Apps</a>
+        <a href="#tooling">Internal Tooling</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="theme-switcher" role="group" aria-label="Color Theme Switcher">
+          <button type="button" class="theme-btn active" data-set-theme="cyber" title="Cyber Theme" aria-label="Cyber Theme" aria-pressed="true"></button>
+          <button type="button" class="theme-btn" data-set-theme="emerald" title="Emerald Theme" aria-label="Emerald Theme" aria-pressed="false"></button>
+          <button type="button" class="theme-btn" data-set-theme="amber" title="Amber Theme" aria-label="Amber Theme" aria-pressed="false"></button>
+          <button type="button" class="theme-btn" data-set-theme="daylight" title="Daylight Theme" aria-label="Daylight Theme" aria-pressed="false"></button>
         </div>
-        <div class="about-links">
-          <a href="mailto:vanditpatel067@gmail.com" class="about-link">&#9993; Email</a>
-          <a href="https://www.linkedin.com/in/vanditkumarpatel/" target="_blank" rel="noopener" class="about-link">&#128188; LinkedIn</a>
-          <a href="https://github.com/vandit067" target="_blank" rel="noopener" class="about-link">&#128202; GitHub</a>
-        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
       </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+      <a href="#about">About Me</a>
+      <a href="#skills">Technical Skills</a>
+      <a href="#experience">Work Experience</a>
+      <a href="#apps">Apps I've Built</a>
+      <a href="#tooling">Internal Tooling</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-      <div class="about-text reveal">
-        <div class="section-label">About Me</div>
-        <h2 class="section-title">Building Android Apps That Scale</h2>
-        <p>
-          I'm a Senior Android Developer based in Philadelphia, PA, with 15+ years of
-          hands-on experience building scalable, production-grade Android applications. My work spans
-          consumer launcher apps, enterprise platforms, and medical publishing tools used by millions worldwide.
+  <main>
+    <section class="hero" id="top">
+      <div>
+        <div class="status-pill"><span class="pulse-dot" aria-hidden="true"></span><span>Available for Senior / Staff Android &amp; Platform Roles</span></div>
+        <h1>Vanditkumar Patel</h1>
+        <p class="typewriter-line">
+          <span class="sr-only">Senior Android Developer</span>
+          <span class="typewriter-text" id="typewriterText" aria-hidden="true">Senior Android Developer</span>
+          <span class="typewriter-cursor" aria-hidden="true"></span>
         </p>
-        <p>
-          I've contributed to apps for Comcast's Xfinity Mobile, Elsevier's medical journal suite,
-          and Reachmobi's monetized launcher products — always combining clean architecture, performance
-          optimization, and AI-driven automation to deliver exceptional results.
+        <p class="hero-sub">
+          15+ years of experience building high-performance Android applications for millions of users at Comcast, Elsevier, and Reachmobi—combining Kotlin, Jetpack Compose, Clean Architecture, release stability telemetry, and AI-assisted developer tooling.
         </p>
-        <p>
-          Beyond writing features, I've taken on the work that keeps a team shipping: owning architecture
-          decisions, mentoring junior developers, and building the internal tooling others rely on — including
-          a release stability tool that turns Bugsnag and Play Vitals data into a build-readiness verdict, and
-          a Hex dashboard that puts product KPIs and build-over-build performance in front of the team in Slack
-          every morning. It's the part of the job I enjoy most, and the direction I'm growing toward.
-        </p>
-
-        <div class="highlight-cards">
-          <div class="hcard"><div class="hcard-num">Kotlin</div><div class="hcard-label">Primary Language</div></div>
-          <div class="hcard"><div class="hcard-num">Mentor</div><div class="hcard-label">Architecture &amp; Code Review</div></div>
-          <div class="hcard"><div class="hcard-num">Philly</div><div class="hcard-label">Philadelphia, PA</div></div>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Get In Touch</a>
+          <a href="./Vanditkumar%20Patel%20-%20Senior%20Android%20Engineer%20Resume.pdf" download="Vanditkumar Patel - Senior Android Engineer Resume.pdf" class="btn-secondary">Download Resume</a>
+          <a href="https://linkedin.com/in/vanditkumarpatel" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn</a>
+          <a href="https://github.com/vandit067" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub</a>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+      <aside class="avatar-card" aria-label="Developer Avatar and Quick Links">
+        <div class="avatar-ring-wrap">
+          <div class="avatar-ring" aria-hidden="true"></div>
+          <div class="avatar-core"><span class="avatar-monogram">VP</span><span class="avatar-subtag">Android · KMP/UI</span></div>
+        </div>
+        <div>
+          <h2 class="avatar-name">Vanditkumar Patel</h2>
+          <p class="avatar-loc">Philadelphia, PA · vandit067.github.io</p>
+        </div>
+        <div class="avatar-quick-links">
+          <a href="mailto:vanditpatel067@gmail.com" class="avatar-link">Email</a>
+          <a href="./Vanditkumar%20Patel%20-%20Senior%20Android%20Engineer%20Resume.pdf" download="Vanditkumar Patel - Senior Android Engineer Resume.pdf" class="avatar-link">Resume PDF</a>
+          <a href="https://linkedin.com/in/vanditkumarpatel" target="_blank" rel="noopener noreferrer" class="avatar-link">LinkedIn</a>
+          <a href="https://github.com/vandit067" target="_blank" rel="noopener noreferrer" class="avatar-link">GitHub</a>
+        </div>
+      </aside>
+    </section>
 
-<div class="gradient-divider"></div>
-
-<!-- ═══════════════════════════════ SKILLS ══════════════════════════════ -->
-<section id="skills">
-  <div class="container">
-    <div class="reveal">
-      <div class="section-label">What I Work With</div>
-      <h2 class="section-title">Technical Skills</h2>
-      <p class="section-subtitle">A broad toolkit built over 15+ years of Android development, from core SDK to CI/CD automation.</p>
-    </div>
-
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(59,130,246,0.15)">&#128241;</div>
-          <div class="skill-card-title">Core Android & Jetpack</div>
-        </div>
-        <div class="tags">
-          <span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Android SDK</span>
-          <span class="tag">Jetpack Compose</span><span class="tag">Material 3</span><span class="tag">XML Layouts</span>
-          <span class="tag">WorkManager</span><span class="tag">Paging 3</span><span class="tag">Navigation Component</span>
-          <span class="tag">DataStore</span><span class="tag">App Startup</span><span class="tag">Baseline Profiles</span>
-          <span class="tag">ViewModel</span><span class="tag">LiveData</span><span class="tag">Launcher Apps</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(139,92,246,0.15)">&#127963;</div>
-          <div class="skill-card-title">Architecture & Patterns</div>
-        </div>
-        <div class="tags">
-          <span class="tag">MVVM</span><span class="tag">MVI</span><span class="tag">MVP</span>
-          <span class="tag">Clean Architecture</span><span class="tag">Multi-module</span><span class="tag">Modularization</span>
-          <span class="tag">Unidirectional Data Flow</span><span class="tag">StateFlow</span><span class="tag">SharedFlow</span>
-          <span class="tag">Coroutines</span><span class="tag">RxJava / RxAndroid</span><span class="tag">Repository Pattern</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(16,185,129,0.15)">&#128203;</div>
-          <div class="skill-card-title">Networking, Data & DI</div>
-        </div>
-        <div class="tags">
-          <span class="tag">Retrofit</span><span class="tag">OkHttp</span><span class="tag">Room</span>
-          <span class="tag">SQLite</span><span class="tag">DataStore</span><span class="tag">JSON / XML</span>
-          <span class="tag">Koin</span><span class="tag">Hilt</span><span class="tag">Dagger 2</span>
-          <span class="tag">Coil</span><span class="tag">Glide</span><span class="tag">Picasso</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(34,211,238,0.15)">&#9989;</div>
-          <div class="skill-card-title">Testing & Quality</div>
-        </div>
-        <div class="tags">
-          <span class="tag">JUnit 4 / JUnit 5</span><span class="tag">Mockito</span><span class="tag">MockK</span>
-          <span class="tag">Espresso</span><span class="tag">Robolectric</span><span class="tag">UI Automator</span>
-          <span class="tag">Compose Testing</span><span class="tag">TDD</span><span class="tag">LeakCanary</span>
-          <span class="tag">Android Profiler</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(251,191,36,0.15)">&#128200;</div>
-          <div class="skill-card-title">Analytics & Monetization</div>
-        </div>
-        <div class="tags">
-          <span class="tag">Firebase</span><span class="tag">New Relic</span><span class="tag">Adobe Analytics</span>
-          <span class="tag">Crashlytics</span><span class="tag">Bugsnag</span><span class="tag">Google Play Vitals</span>
-          <span class="tag">Hex</span><span class="tag">Amazon Redshift</span><span class="tag">SQL</span><span class="tag">KPI Dashboards</span><span class="tag">Release Readiness</span>
-          <span class="tag">ANR &amp; Crash Analysis</span><span class="tag">Firebase Messaging</span>
-          <span class="tag">OneSignal</span><span class="tag">AdMob</span><span class="tag">AppLovin</span>
-          <span class="tag">Facebook Audience Network</span><span class="tag">Yahoo Ads Mediation</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(239,68,68,0.15)">&#9881;</div>
-          <div class="skill-card-title">Build, DevOps & Tools</div>
-        </div>
-        <div class="tags">
-          <span class="tag">Bitrise (CI/CD)</span><span class="tag">Gradle (Kotlin DSL)</span>
-          <span class="tag">Version Catalogs</span><span class="tag">ProGuard / R8</span>
-          <span class="tag">App Bundle / AAB</span><span class="tag">Play Store Deployment</span>
-          <span class="tag">GitHub</span><span class="tag">GitLab</span><span class="tag">Gerrit</span>
-          <span class="tag">JIRA</span><span class="tag">Confluence</span><span class="tag">Slite</span><span class="tag">Android Studio</span>
-        </div>
-      </div>
-
-      <div class="skill-card reveal">
-        <div class="skill-card-header">
-          <div class="skill-icon" style="background:rgba(16,185,129,0.15)">&#129302;</div>
-          <div class="skill-card-title">AI & Agentic Tools</div>
-        </div>
-        <div class="tags">
-          <span class="tag">Claude (Anthropic)</span><span class="tag">ChatGPT</span>
-          <span class="tag">OpenAI Codex</span><span class="tag">GitHub Copilot</span>
-          <span class="tag">Antigravity</span><span class="tag">Agentic Automation</span>
-          <span class="tag">AI-Assisted Development</span><span class="tag">Script Automation</span>
-          <span class="tag">Event Scanner</span><span class="tag">SDK Migration Tools</span>
-          <span class="tag">Claude Code Skills</span><span class="tag">Doc Generation</span><span class="tag">Release Stability Tool</span>
-          <span class="tag">Code Review Tool</span><span class="tag">Ad Placement Scanner Agent</span>
-          <span class="tag">Android Target SDK Scanner Tool</span><span class="tag">Monetization Review</span><span class="tag">Keyboard Parity</span><span class="tag">Merge Automation</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="gradient-divider"></div>
-
-<!-- ═══════════════════════════════ EXPERIENCE ══════════════════════════ -->
-<section id="experience">
-  <div class="container">
-    <div class="reveal">
-      <div class="section-label">Career Journey</div>
-      <h2 class="section-title">Work Experience</h2>
-      <p class="section-subtitle">15+ years across startups, agencies, and Fortune 500 companies.</p>
+    <div class="stats-grid reveal">
+      <div class="stat-card"><div class="stat-value">15+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-card"><div class="stat-value">5</div><div class="stat-label">Companies</div></div>
+      <div class="stat-card"><div class="stat-value">10M+</div><div class="stat-label">App Downloads</div></div>
+      <div class="stat-card"><div class="stat-value">10+</div><div class="stat-label">Apps Shipped</div></div>
     </div>
 
-    <div class="timeline">
-
-      <div class="timeline-item reveal">
-        <div class="timeline-header">
-          <div class="timeline-role">Senior Software Engineer – Android</div>
-          <div class="timeline-badge">May 2020 – Present</div>
+    <section id="about" class="block reveal">
+      <div class="section-head"><div><div class="eyebrow">About Me</div><h2>Building Android Apps That Scale</h2></div></div>
+      <div class="about-grid">
+        <div class="glass-card about-text">
+          <p>Based in <strong>Philadelphia, PA</strong>, I am a Senior Android Developer with 15+ years of experience architecting, scaling, and shipping consumer launcher and keyboard apps, enterprise telecom software, and medical publishing platforms. My work spans <strong>Comcast Xfinity Mobile</strong> (10M+ downloads), peer-reviewed medical journals at <strong>Elsevier</strong> (including <em>The Lancet</em>), and monetized mobile experiences at <strong>Reachmobi</strong>.</p>
+          <p>Beyond shipping product features in Kotlin and Jetpack Compose, I drive architectural quality, mentor engineers, and build internal automation—including a Bugsnag + Google Play Vitals release stability tool, Hex/Redshift KPI dashboards with morning Slack digests, and custom AI code, monetization, and parity skills.</p>
         </div>
-        <div class="timeline-company">Reachmobi Inc · Philadelphia, PA</div>
-        <div class="timeline-desc">
-          <ul>
-            <li>Architected and shipped production launcher apps in Kotlin using MVVM/Clean Architecture and Jetpack Compose — including home screen replacements, custom widgets, and deep OS-level integrations.</li>
-            <li>Built feature-rich launcher experiences: customizable themes, home screen layouts, icon packs, and gesture navigation tailored to diverse device form factors.</li>
-            <li>Boosted ad revenue through multi-platform mediation (AdMob, AppLovin, Facebook, Yahoo) embedded directly within launcher surfaces.</li>
-            <li>Developed agentic automation scripts using Claude, ChatGPT, and GitHub Copilot: built an event scanner that parses all project analytics events and automatically tracks additions, updates, and deletions per app version with last-modified timestamps — eliminating manual audit overhead entirely.</li>
-            <li>Built agentic SDK migration tool that scans project configuration, detects required target SDK changes, and auto-generates a structured HTML document with step-by-step upgrade instructions — reducing engineer ramp-up time for SDK upgrades.</li>
-            <li>Automated Slite documentation pipeline using agentic tooling: scripts scan live project metadata and push technical details (architecture, dependencies, event schemas) directly to Slite pages without manual intervention.</li>
-            <li>Built a release stability tool that pulls crash and ANR data from Bugsnag and Google Play Vitals to track how each build performs against the ones before it — surfacing week-over-week and month-over-month trends, comparing against prior release versions, and producing a build-readiness verdict that turns release go/no-go into a data-backed call instead of a judgment one.</li>
-            <li>Built a product KPI dashboard in Hex over an Amazon Redshift warehouse, covering section-level engagement and app performance, plus a scheduled job that posts new-build feature performance and build-over-build stats to a Slack channel every morning — so the whole team starts the day with the same read on release health, without anyone pulling a report.</li>
-            <li>Authored custom Claude Code skills that run on commit and push: a code review skill checking Android standards, main-thread work, and ANR/crash-prone patterns; a monetization review skill auditing AdMob and AppLovin placements, events, and callback coverage against network best practices; and a keyboard parity skill that detects launcher-side event params, constants, and property changes needing a matching update in the keyboard repo, emitting a Markdown report for the developer to action.</li>
-            <li>Automated upstream HeliBoard merges into the keyboard repo — tracking which code is custom so those features survive untouched while most merge conflicts resolve automatically — plus AI-driven commands covering the release path: run the keyboard standalone, switch the module from app to library and build the AAR, bump version code and name, place the AAR into the launcher project with matching Gradle updates, and revert the library changes once the release ships.</li>
-            <li>Mentored 3+ junior developers; reduced memory leaks 30%+ using LeakCanary and Android Profiler; maintained Bitrise CI/CD pipelines automating build, test, and release cycles.</li>
+        <div class="glass-card">
+          <ul class="callout-list">
+            <li><span class="callout-badge">Kotlin</span><span class="callout-title">Kotlin — Primary Language</span>15+ years of Android engineering across Kotlin, Jetpack Compose, Coroutines, Flow, and Clean Architecture.</li>
+            <li><span class="callout-badge">Mentor</span><span class="callout-title">Mentor — Architecture &amp; Code Review</span>Guiding engineers on reactive architecture, memory/ANR profiling, ad mediation guardrails, and CI discipline.</li>
+            <li><span class="callout-badge">Philly</span><span class="callout-title">Philadelphia, PA</span>Based in Philadelphia with enterprise, consumer, and medical publishing product experience.</li>
           </ul>
         </div>
-        <div class="timeline-tags">
-          <span class="tl-tag">Kotlin</span><span class="tl-tag">Jetpack Compose</span><span class="tl-tag">MVVM</span>
-          <span class="tl-tag">Launcher Apps</span><span class="tl-tag">Claude</span><span class="tl-tag">ChatGPT</span>
-          <span class="tl-tag">GitHub Copilot</span><span class="tl-tag">Codex</span><span class="tl-tag">Antigravity</span>
-          <span class="tl-tag">Agentic Automation</span><span class="tl-tag">Hex</span><span class="tl-tag">Redshift</span><span class="tl-tag">Bugsnag</span>
-          <span class="tl-tag">Play Vitals</span><span class="tl-tag">Release Readiness</span><span class="tl-tag">Claude Code Skills</span><span class="tl-tag">HeliBoard</span><span class="tl-tag">AAR</span>
-          <span class="tl-tag">Bitrise</span><span class="tl-tag">Ad Mediation</span><span class="tl-tag">Hilt</span>
-        </div>
       </div>
+    </section>
 
-      <div class="timeline-item reveal">
-        <div class="timeline-header">
-          <div class="timeline-role">Senior Software Engineer – Android</div>
-          <div class="timeline-badge">Apr 2019 – Mar 2020</div>
-        </div>
-        <div class="timeline-company">Comcast via Populus Group · Philadelphia, PA</div>
-        <div class="timeline-desc">
-          <ul>
-            <li>Built Xfinity Data Widget and Xfinity Assistant for the Xfinity Mobile app (10M+ downloads).</li>
-            <li>Integrated New Relic Analytics SDK for real-time monitoring and data-driven decision-making.</li>
-            <li>Reduced post-release defects by applying TDD with JUnit/Espresso test suites.</li>
+    <section id="skills" class="block reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">Capabilities &amp; Stack</div><h2>Technical Skills</h2></div>
+        <p class="section-desc">End-to-end Android engineering across UI, architecture, data, testing, telemetry, CI/CD, and AI automation.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="glass-card"><div><h3 class="card-title">Core Android &amp; Jetpack</h3><div class="tags"><span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Android SDK</span><span class="tag">Jetpack Compose</span><span class="tag">Material 3</span><span class="tag">XML Layouts</span><span class="tag">Coroutines</span><span class="tag">StateFlow / SharedFlow</span><span class="tag">WorkManager</span><span class="tag">Paging 3</span><span class="tag">Navigation</span><span class="tag">App Widgets</span></div></div></article>
+        <article class="glass-card"><div><h3 class="card-title">Architecture &amp; Patterns</h3><div class="tags"><span class="tag">MVVM</span><span class="tag">MVI</span><span class="tag">Clean Architecture</span><span class="tag">Multi-Module Architecture</span><span class="tag">Offline-First</span><span class="tag">SOLID Principles</span><span class="tag">Unidirectional Data Flow</span></div></div></article>
+        <article class="glass-card"><div><h3 class="card-title">Networking, Data &amp; DI</h3><div class="tags"><span class="tag">Retrofit</span><span class="tag">OkHttp</span><span class="tag">Room</span><span class="tag">SQLite</span><span class="tag">DataStore</span><span class="tag">Hilt</span><span class="tag">Dagger 2</span><span class="tag">Koin</span><span class="tag">Kotlinx Serialization</span></div></div></article>
+        <article class="glass-card"><div><h3 class="card-title">Testing &amp; Quality</h3><div class="tags"><span class="tag">JUnit 4 / 5</span><span class="tag">MockK</span><span class="tag">Espresso</span><span class="tag">Robolectric</span><span class="tag">Compose UI Testing</span><span class="tag">LeakCanary</span><span class="tag">Android Profiler</span><span class="tag">Baseline Profiles</span></div></div></article>
+        <article class="glass-card"><div><h3 class="card-title">Analytics &amp; Monetization</h3><div class="tags"><span class="tag">Bugsnag</span><span class="tag">Google Play Vitals</span><span class="tag">Firebase</span><span class="tag">New Relic</span><span class="tag">Adobe Analytics</span><span class="tag">Hex</span><span class="tag">Amazon Redshift</span><span class="tag">SQL</span><span class="tag">AdMob</span><span class="tag">AppLovin</span><span class="tag">FAN / Yahoo</span></div></div></article>
+        <article class="glass-card"><div><h3 class="card-title">Build, DevOps &amp; Tools</h3><div class="tags"><span class="tag">Gradle (Kotlin DSL)</span><span class="tag">Bitrise CI/CD</span><span class="tag">GitHub Actions</span><span class="tag">R8 / ProGuard</span><span class="tag">AAR Packaging</span><span class="tag">Git</span><span class="tag">Slite Docs</span></div></div></article>
+        <article class="glass-card"><div><h3 class="card-title">AI &amp; Agentic Tools</h3><div class="tags"><span class="tag">Claude Code</span><span class="tag">Custom Agent Skills</span><span class="tag">GitHub Copilot</span><span class="tag">OpenAI Codex</span><span class="tag">ChatGPT</span><span class="tag">Google ML Kit</span></div></div></article>
+      </div>
+    </section>
+
+    <section id="experience" class="block reveal">
+      <div class="section-head"><div><div class="eyebrow">Career History</div><h2>Work Experience</h2></div></div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="role-row"><h3 class="role-title">Senior Software Engineer – Android · <span class="role-company">Reachmobi Inc</span></h3><span class="role-date">May 2020 – Present · Philadelphia, PA</span></div>
+          <ul class="role-bullets">
+            <li>Architected and shipped monetized Android launcher and custom keyboard applications in Kotlin using MVVM, Clean Architecture, and Jetpack Compose across diverse OEM devices.</li>
+            <li>Built internal developer tooling—including a Bugsnag + Google Play Vitals release stability tool, Hex/Redshift KPI dashboards with morning Slack digests, and Claude Code review, monetization, and parity skills.</li>
+            <li>Integrated multi-network ad mediation (AdMob, AppLovin, Facebook Audience Network, Yahoo), reduced memory leaks by 30%+ with LeakCanary and Android Profiler, maintained Bitrise CI/CD pipelines, and mentored junior Android engineers.</li>
           </ul>
+        </article>
+        <article class="timeline-item">
+          <div class="role-row"><h3 class="role-title">Senior Software Engineer – Android · <span class="role-company">Comcast (via Populus Group)</span></h3><span class="role-date">Apr 2019 – Mar 2020 · Philadelphia, PA</span></div>
+          <ul class="role-bullets"><li>Delivered core features including the Xfinity Data Widget and Xfinity Assistant inside the Xfinity Mobile app (10M+ downloads).</li><li>Integrated New Relic telemetry and practiced test-driven development (JUnit, Espresso) to improve runtime stability and prevent regressions.</li></ul>
+        </article>
+        <article class="timeline-item">
+          <div class="role-row"><h3 class="role-title">Software Engineer – Android · <span class="role-company">Elsevier Inc</span></h3><span class="role-date">Jun 2015 – Apr 2019 · Philadelphia, PA</span></div>
+          <ul class="role-bullets"><li>Led Android development and Material Design modernization for medical publishing apps including <em>The Lancet</em> and Elsevier platforms.</li><li>Implemented offline-first Room/SQLite persistence, Firebase notifications, crash monitoring, and automated CI/CD workflows.</li></ul>
+        </article>
+        <article class="timeline-item">
+          <div class="role-row"><h3 class="role-title">Programmer Analyst · <span class="role-company">Doli Systems Inc</span> <span class="badge">Contract / Concurrent</span></h3><span class="role-date">Jan 2015 – Aug 2016</span></div>
+          <ul class="role-bullets"><li>Developed multi-screen phone and tablet Android applications featuring SQLite offline storage, custom themes, and cross-device QA.</li></ul>
+        </article>
+        <article class="timeline-item">
+          <div class="role-row"><h3 class="role-title">Senior Android Developer · <span class="role-company">IndiaNIC Infotech Ltd</span></h3><span class="role-date">Aug 2011 – Dec 2014 · India</span></div>
+          <ul class="role-bullets"><li>Managed full-cycle delivery of 10+ client Android apps from architecture through Google Play release, integrating Google Maps, SQLite, social SDKs, and push notifications.</li></ul>
+        </article>
+        <article class="timeline-item">
+          <div class="role-row"><h3 class="role-title">Android Developer · <span class="role-company">Elan Emerging Technologies</span></h3><span class="role-date">Jan 2010 – Jun 2011 · India</span></div>
+          <ul class="role-bullets"><li>Built reusable UI components, multi-resolution layouts, and location-based Google Maps features for consumer Android applications.</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="apps" class="block reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">Shipped Products &amp; Builds</div><h2>Apps I've Built</h2></div>
+        <p class="section-desc">High-scale consumer, telecom, and medical apps alongside AI-assisted personal projects and geospatial tools.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">Xfinity Mobile</h3><span class="badge">Comcast · 10M+</span></div><p class="card-body">Carrier companion app featuring the Xfinity Data Widget, Xfinity Assistant, New Relic telemetry, and TDD test coverage.</p></div><div class="tags"><span class="tag">Kotlin</span><span class="tag">App Widgets</span><span class="tag">New Relic</span><span class="tag">JUnit / Espresso</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">Xfinity Visual Voicemail</h3><span class="badge">Comcast</span></div><p class="card-body">Visual voicemail playback, message management, and carrier synchronization experience engineered for Android reliability.</p><a href="https://play.google.com/store/apps/details?id=com.comcast.modesto.vvm.client" target="_blank" rel="noopener noreferrer" class="store-link">View on Google Play →</a></div><div class="tags"><span class="tag">Kotlin</span><span class="tag">Android SDK</span><span class="tag">MVVM</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">The Lancet &amp; Elsevier Apps</h3><span class="badge">Elsevier</span></div><p class="card-body">Medical journal reader suite modernized with Material Design, offline Room/SQLite storage, and Firebase push notifications.</p></div><div class="tags"><span class="tag">Java / Kotlin</span><span class="tag">Room / SQLite</span><span class="tag">Material Design</span><span class="tag">Firebase</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">Big Keyboard: EasyHomeScreen</h3><span class="badge">Reachmobi</span></div><p class="card-body">Accessible launcher and large-button custom keyboard built with Kotlin, Jetpack Compose, Clean Architecture, and ad mediation.</p><a href="https://play.google.com/store/apps/details?id=com.bigkeyboardeasylauncher.biggerkeybuttonandroidlauncherapp" target="_blank" rel="noopener noreferrer" class="store-link">View on Google Play →</a></div><div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Clean Architecture</span><span class="tag">AdMob / AppLovin</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">LearnBuddy</h3><span class="badge">AI-Assisted</span></div><p class="card-body">Offline-first interactive learning companion for elementary grades built with Jetpack Compose, Room persistence, and Google ML Kit.</p></div><div class="tags"><span class="tag">Jetpack Compose</span><span class="tag">Room</span><span class="tag">Google ML Kit</span><span class="tag">Offline-First</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">VS-Deals</h3><span class="badge">AI-Assisted</span></div><p class="card-body">Deal discovery Android app built with Kotlin, Coroutines, StateFlow, adaptive layouts, and on-device ML Kit capabilities.</p></div><div class="tags"><span class="tag">Kotlin</span><span class="tag">Coroutines / Flow</span><span class="tag">Material 3</span><span class="tag">ML Kit</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">Segment Processor</h3><span class="badge">Geospatial</span></div><p class="card-body">Interactive ZIP-code boundary and routing visualization tool built with Leaflet and GeoJSON for geospatial analysis.</p></div><div class="tags"><span class="tag">Leaflet</span><span class="tag">GeoJSON</span><span class="tag">JavaScript</span></div></article>
+      </div>
+    </section>
+
+    <section id="tooling" class="block reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">Developer Experience &amp; Automation</div><h2>Internal Tooling</h2></div>
+        <p class="section-desc">Interactive workflow previews and all 9 internal tools built for release stability, analytics, SDK migrations, and AI-assisted workflows.</p>
+      </div>
+      <div class="tabs-bar" role="tablist" aria-label="Internal Tooling Workflow Previews">
+        <button type="button" id="tab-release" class="tab-btn active" data-tab="wf-release" role="tab" aria-controls="wf-release" aria-selected="true" tabindex="0">Release Stability Flow</button>
+        <button type="button" id="tab-kpi" class="tab-btn" data-tab="wf-kpi" role="tab" aria-controls="wf-kpi" aria-selected="false" tabindex="-1">Hex / Redshift → Slack</button>
+        <button type="button" id="tab-skills" class="tab-btn" data-tab="wf-skills" role="tab" aria-controls="wf-skills" aria-selected="false" tabindex="-1">AI Review &amp; Parity Skills</button>
+        <button type="button" id="tab-aar" class="tab-btn" data-tab="wf-aar" role="tab" aria-controls="wf-aar" aria-selected="false" tabindex="-1">Keyboard AAR Pipeline</button>
+      </div>
+      <div id="wf-release" class="tab-panel active" role="tabpanel" aria-labelledby="tab-release" tabindex="0">
+        <h3 class="card-title">Release Stability &amp; Go/No-Go Pipeline</h3>
+        <div class="pipeline-flow"><span class="flow-node">Bugsnag Telemetry</span><span class="flow-arrow">→</span><span class="flow-node">Google Play Vitals</span><span class="flow-arrow">→</span><span class="flow-node">Crash-Free &amp; ANR Checks</span><span class="flow-arrow">→</span><span class="flow-node">Release Readiness Verdict</span></div>
+        <p class="card-body">Correlates staged rollout stability signals across builds so release owners can make fast, objective go/no-go decisions.</p>
+      </div>
+      <div id="wf-kpi" class="tab-panel" role="tabpanel" aria-labelledby="tab-kpi" tabindex="0">
+        <h3 class="card-title">Product KPI Warehouse → Morning Slack Digest</h3>
+        <div class="pipeline-flow"><span class="flow-node">Amazon Redshift</span><span class="flow-arrow">→</span><span class="flow-node">Hex Analytics</span><span class="flow-arrow">→</span><span class="flow-node">KPI &amp; Monetization Deltas</span><span class="flow-arrow">→</span><span class="flow-node">Slack Morning Brief</span></div>
+        <p class="card-body">Delivers daily product and monetization summaries directly to Slack before team standups.</p>
+      </div>
+      <div id="wf-skills" class="tab-panel" role="tabpanel" aria-labelledby="tab-skills" tabindex="0">
+        <h3 class="card-title">Custom Claude Code Review, Monetization &amp; Parity Skills</h3>
+        <div class="pipeline-flow"><span class="flow-node">Git Changeset</span><span class="flow-arrow">→</span><span class="flow-node">Code &amp; Monetization Skills</span><span class="flow-arrow">→</span><span class="flow-node">Keyboard Parity Check</span><span class="flow-arrow">→</span><span class="flow-node">Slite Doc Sync</span></div>
+        <p class="card-body">Automates pre-commit architectural checks, ad mediation verification, keyboard parity checks, and Slite documentation updates.</p>
+      </div>
+      <div id="wf-aar" class="tab-panel" role="tabpanel" aria-labelledby="tab-aar" tabindex="0">
+        <h3 class="card-title">Automated Keyboard Upstream Merge &amp; AAR Release Pipeline</h3>
+        <div class="pipeline-flow"><span class="flow-node">Upstream Keyboard Sync</span><span class="flow-arrow">→</span><span class="flow-node">Parity &amp; Conflict Check</span><span class="flow-arrow">→</span><span class="flow-node">Gradle AAR Build</span><span class="flow-arrow">→</span><span class="flow-node">Versioned AAR Publish</span></div>
+        <p class="card-body">Streamlines upstream keyboard merges and packages versioned AAR artifacts for downstream apps.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">1. Release Stability Tool</h3><span class="badge">Telemetry</span></div><p class="card-body">Aggregates Bugsnag and Google Play Vitals crash-free and ANR metrics across rollouts to produce clear release readiness verdicts.</p></div><div class="tags"><span class="tag">Bugsnag</span><span class="tag">Play Vitals</span><span class="tag">Release Gates</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">2. Product KPI Dashboard</h3><span class="badge">Analytics</span></div><p class="card-body">Hex dashboards powered by Redshift SQL with scheduled morning Slack digests tracking engagement and monetization KPIs.</p></div><div class="tags"><span class="tag">Hex</span><span class="tag">Redshift</span><span class="tag">Slack Digest</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">3. Analytics Event Scanner</h3><span class="badge">Audit</span></div><p class="card-body">Scans repositories for analytics events and parameters to catch missing or drifted tracking before release.</p></div><div class="tags"><span class="tag">Event Scanner</span><span class="tag">Telemetry QA</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">4. SDK Migration Tool</h3><span class="badge">Upgrades</span></div><p class="card-body">Audits Android Target SDK upgrades, behavior changes, and API deprecations across multi-module repositories.</p></div><div class="tags"><span class="tag">Target SDK</span><span class="tag">Multi-Module</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">5. Documentation Pipeline</h3><span class="badge">Slite Sync</span></div><p class="card-body">Keeps engineering runbooks, architecture notes, and technical docs synchronized with Slite automatically.</p></div><div class="tags"><span class="tag">Slite</span><span class="tag">Docs Automation</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">6. Code Review Skill</h3><span class="badge">AI Skill</span></div><p class="card-body">Custom AI code review skill checking Kotlin idioms, Jetpack Compose state/lifecycle safety, and Clean Architecture boundaries.</p></div><div class="tags"><span class="tag">Claude Code</span><span class="tag">Kotlin / Compose</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">7. Monetization Review Skill</h3><span class="badge">AI Skill</span></div><p class="card-body">Audits ad placement lifecycles, mediation callbacks, and impression rules across AdMob, AppLovin, and partner networks.</p></div><div class="tags"><span class="tag">Ad Mediation</span><span class="tag">Revenue Audit</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">8. Keyboard Parity Skill</h3><span class="badge">AI Skill</span></div><p class="card-body">Verifies feature, theme, and behavior parity across upstream keyboard updates and custom product variants.</p></div><div class="tags"><span class="tag">Parity Check</span><span class="tag">Keyboard QA</span></div></article>
+        <article class="glass-card"><div><div class="card-top"><h3 class="card-title">9. Keyboard Release Automation</h3><span class="badge">CI / AAR</span></div><p class="card-body">Automates upstream keyboard merges and builds/publishes versioned Android AAR artifacts for downstream apps.</p></div><div class="tags"><span class="tag">AAR Build</span><span class="tag">Release CI</span></div></article>
+      </div>
+    </section>
+
+    <section id="contact" class="block reveal">
+      <div class="section-head"><div><div class="eyebrow">Let's Connect</div><h2>Contact</h2></div></div>
+      <div class="contact-card">
+        <div>
+          <h3 class="card-title" style="font-size:1.22rem; margin-bottom:0.35rem;">Open to Senior / Staff Android &amp; Developer Tooling opportunities</h3>
+          <p class="card-body">Reach out via email, download my resume PDF, or connect on LinkedIn and GitHub.</p>
+          <div class="contact-meta"><span><strong>Location:</strong> Philadelphia, PA</span><span><strong>Email:</strong> vanditpatel067@gmail.com</span></div>
         </div>
-        <div class="timeline-tags">
-          <span class="tl-tag">Kotlin</span><span class="tl-tag">New Relic</span><span class="tl-tag">TDD</span>
-          <span class="tl-tag">JUnit</span><span class="tl-tag">Xfinity Mobile</span>
+        <div class="hero-actions">
+          <a href="mailto:vanditpatel067@gmail.com" class="btn-primary">Email Me</a>
+          <button type="button" class="btn-secondary" id="copyEmailBtn">Copy Email</button>
+          <a href="./Vanditkumar%20Patel%20-%20Senior%20Android%20Engineer%20Resume.pdf" download="Vanditkumar Patel - Senior Android Engineer Resume.pdf" class="btn-secondary">Download Resume</a>
+          <a href="https://linkedin.com/in/vanditkumarpatel" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn</a>
+          <a href="https://github.com/vandit067" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub</a>
         </div>
       </div>
+    </section>
+  </main>
 
-      <div class="timeline-item reveal">
-        <div class="timeline-header">
-          <div class="timeline-role">Software Engineer – Android</div>
-          <div class="timeline-badge">Jun 2015 – Apr 2019</div>
-        </div>
-        <div class="timeline-company">Elsevier Inc · Philadelphia, PA</div>
-        <div class="timeline-desc">
-          <ul>
-            <li>Led full-cycle development and modernization of The Lancet and Elsevier medical apps.</li>
-            <li>Integrated Crashlytics, Bugsnag, and CI/CD pipelines; implemented Firebase push notifications.</li>
-            <li>Built Room/SQLite offline data layer ensuring 100% content availability without network access.</li>
-          </ul>
-        </div>
-        <div class="timeline-tags">
-          <span class="tl-tag">Java</span><span class="tl-tag">Kotlin</span><span class="tl-tag">Material Design</span>
-          <span class="tl-tag">Room</span><span class="tl-tag">Firebase</span><span class="tl-tag">Crashlytics</span>
-        </div>
-      </div>
+  <footer>
+    <p>© 2026 Vanditkumar Patel · Philadelphia, PA · <a href="mailto:vanditpatel067@gmail.com">vanditpatel067@gmail.com</a> · <a href="https://linkedin.com/in/vanditkumarpatel" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/vandit067" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </footer>
 
-      <div class="timeline-item reveal">
-        <div class="timeline-header">
-          <div class="timeline-role">Programmer Analyst</div>
-          <div class="timeline-badge">Jan 2015 – Aug 2016</div>
-        </div>
-        <div class="timeline-company">Doli Systems Inc</div>
-        <div class="timeline-desc">
-          <ul>
-            <li>Developed applications to work smoothly across various screen sizes including phones and tablets, ensuring a consistent user experience across devices.</li>
-            <li>Led end-to-end development of all application components and UI resources, ensuring cohesive and intuitive user experiences.</li>
-            <li>Tested applications on both physical devices and the Android emulator to identify and resolve issues before release.</li>
-            <li>Built SQLite database layer for offline data storage and retrieval, ensuring content availability without network connectivity.</li>
-            <li>Implemented customizable themes to allow users to personalize the app's appearance, improving satisfaction and engagement.</li>
-          </ul>
-        </div>
-        <div class="timeline-tags">
-          <span class="tl-tag">Java</span><span class="tl-tag">SQLite</span><span class="tl-tag">Android SDK</span><span class="tl-tag">Firebase</span><span class="tl-tag">Adobe Analytics</span>
-        </div>
-      </div>
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
 
-      <div class="timeline-item reveal">
-        <div class="timeline-header">
-          <div class="timeline-role">Senior Android Developer</div>
-          <div class="timeline-badge">Aug 2011 – Dec 2014</div>
-        </div>
-        <div class="timeline-company">IndiaNIC Infotech Ltd · India</div>
-        <div class="timeline-desc">
-          <ul>
-            <li>Managed end-to-end delivery of 10+ client Android apps from requirements through Play Store release.</li>
-            <li>Integrated Google Maps, SQLite, social SDKs, and GCM push notifications across multiple products.</li>
-          </ul>
-        </div>
-        <div class="timeline-tags">
-          <span class="tl-tag">Java</span><span class="tl-tag">SQLite</span><span class="tl-tag">Maps API</span><span class="tl-tag">GCM</span>
-        </div>
-      </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toastEl = document.getElementById("toastMsg");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const supportedThemes = ["cyber", "emerald", "amber", "daylight"];
+      let toastTimer;
 
-      <div class="timeline-item reveal">
-        <div class="timeline-header">
-          <div class="timeline-role">Android Developer</div>
-          <div class="timeline-badge">Jan 2010 – Jun 2011</div>
-        </div>
-        <div class="timeline-company">Elan Emerging Technologies (E2Logy) · India</div>
-        <div class="timeline-desc">
-          <ul>
-            <li>Developed core application components and UI resources; integrated Google Maps for multi-resolution support.</li>
-            <li>Collaborated with cross-functional teams on multiple client projects in a fast-paced environment.</li>
-          </ul>
-        </div>
-        <div class="timeline-tags">
-          <span class="tl-tag">Java</span><span class="tl-tag">Android SDK</span><span class="tl-tag">Maps</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="gradient-divider"></div>
-
-<!-- ═══════════════════════════════ PROJECTS ════════════════════════════ -->
-<section id="projects">
-  <div class="container">
-    <div class="reveal">
-      <div class="section-label">Play Store Portfolio</div>
-      <h2 class="section-title">Apps I've Built</h2>
-      <p class="section-subtitle">Published Android applications across consumer, enterprise, and medical domains.</p>
-    </div>
-
-    <h3 class="group-label reveal">Professional Work</h3>
-
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128241;</div>
-          <div>
-            <h4 class="project-name">Xfinity Mobile</h4>
-            <div class="project-company">Comcast · via Populus Group</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Customer-facing mobile service app for Comcast's Xfinity Mobile. Contributed key features including the Xfinity Data Widget and Xfinity Assistant, used by millions of subscribers nationwide.
-        </p>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128222;</div>
-          <div>
-            <h4 class="project-name">Xfinity Visual Voicemail</h4>
-            <div class="project-company">Comcast · via Populus Group</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Visual voicemail client for Comcast/Xfinity subscribers. Applied TDD practices and Kotlin feature development to ensure high reliability and modern code standards.
-        </p>
-        <a href="https://play.google.com/store/apps/details?id=com.comcast.modesto.vvm.client" target="_blank" rel="noopener" class="project-link">
-          &#8599; View on Play Store
-        </a>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128218;</div>
-          <div>
-            <h4 class="project-name">The Lancet &amp; Elsevier Apps</h4>
-            <div class="project-company">Elsevier Inc</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Medical publishing Android apps for one of the world's leading academic publishers. Led full redesign using Material Design; integrated offline SQLite layer and push notifications.
-        </p>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#9000;</div>
-          <div>
-            <h4 class="project-name">Big Keyboard: EasyHomeScreen</h4>
-            <div class="project-company">Reachmobi Inc</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Accessibility-focused launcher app featuring a large-button keyboard and simplified home screen experience. Built with MVVM and Jetpack Compose; integrated multi-platform ad mediation (AdMob, AppLovin, Facebook, Yahoo) for monetization.
-        </p>
-        <a href="https://play.google.com/store/apps/details?id=com.bigkeyboardeasylauncher.biggerkeybuttonandroidlauncherapp" target="_blank" rel="noopener" class="project-link">
-          &#8599; View on Play Store
-        </a>
-      </div>
-
-    </div>
-
-    <h3 class="group-label reveal">Personal Projects <span class="group-note">built with AI-assisted development</span></h3>
-
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#127891;</div>
-          <div>
-            <h4 class="project-name">LearnBuddy</h4>
-            <div class="project-company">Personal &middot; Android</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Fully offline learning app for kids in grades 1&ndash;6. Kid profiles feed into per-grade subjects and topics, with text-to-speech lessons, quizzes that review right and wrong answers inline, and mastery tracking that recalculates after every session. A PIN-locked parent dashboard surfaces progress reports and weak-area drilldowns, and the whole thing is gamified with XP, streaks, badges, and a sticker book. ~130 Kotlin files, no backend &mdash; everything runs on-device via Room.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Kotlin</span><span class="tl-tag">Jetpack Compose</span>
-          <span class="tl-tag">Room</span><span class="tl-tag">Hilt</span>
-          <span class="tl-tag">DataStore</span><span class="tl-tag">Text-to-Speech</span>
-          <span class="tl-tag">Offline-first</span><span class="tl-tag">Claude Code</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128717;</div>
-          <div>
-            <h4 class="project-name">VS-Deals</h4>
-            <div class="project-company">Personal &middot; Android</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          A personal sandbox for pushing on-device ML and adaptive UI further than production work allows. Item lookup runs against a third-party REST API, with barcode and image-based search via ML Kit and on-device translation into 10 languages at zero API cost. Material3 Adaptive layouts reflow from single- to dual-pane across phone, foldable, and tablet, and an automated ANR and crash scanner flags main-thread I/O, resource leaks, and missing timeouts before release.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Kotlin</span><span class="tl-tag">Jetpack Compose</span>
-          <span class="tl-tag">Material3 Adaptive</span><span class="tl-tag">ML Kit</span>
-          <span class="tl-tag">CameraX</span><span class="tl-tag">Retrofit</span>
-          <span class="tl-tag">Hilt</span><span class="tl-tag">Claude Code</span>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128506;</div>
-          <div>
-            <h4 class="project-name">Segment Processor</h4>
-            <div class="project-company">Personal &middot; Desktop</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Cross-platform desktop tool that turns raw Excel/CSV mailing lists into styled, deduplicated, route-ordered output. SQLite-backed deduplication via composite SHA-1 hashing, proximity sorting within zip codes, and an interactive Leaflet map backed by a 41,000+ zip centroid database &mdash; draw polygons, rectangles, or circles to select a region and export it as its own segment. Runs entirely offline; geocoding is opt-in and transmits addresses only.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Python</span><span class="tl-tag">Electron</span>
-          <span class="tl-tag">SQLite</span><span class="tl-tag">Leaflet.js</span>
-          <span class="tl-tag">Excel Automation</span><span class="tl-tag">Offline-first</span>
-          <span class="tl-tag">Claude Code</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="gradient-divider"></div>
-
-<!-- ═════════════════════════ TOOLS & AUTOMATION ════════════════════════ -->
-<section id="tools">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="section-label">Internal Tooling</div>
-      <h2 class="section-title">Tools I've Built</h2>
-      <p class="section-subtitle">AI-assisted developer tooling built in-house to change how the team ships. Descriptions only — these run against proprietary systems.</p>
-    </div>
-
-    <div class="projects-grid">
-
-      <div class="project-card tool-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128202;</div>
-          <div>
-            <h3 class="project-name">Release Stability Tool</h3>
-            <div class="project-company">Bugsnag &middot; Google Play Vitals</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Pulls crash and ANR data from Bugsnag and Play Vitals to track how each build performs against the ones before it. Surfaces week-over-week and month-over-month trends, compares against prior release versions, and produces a build-readiness verdict — turning release go/no-go into a data-backed call instead of a judgment one.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Bugsnag</span><span class="tl-tag">Play Vitals</span>
-          <span class="tl-tag">Release Readiness</span><span class="tl-tag">Claude</span>
-        </div>
-      </div>
-
-      <div class="project-card tool-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128200;</div>
-          <div>
-            <h3 class="project-name">Product KPI Dashboard</h3>
-            <div class="project-company">Hex &middot; Redshift &middot; Slack</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Built in Hex over an Amazon Redshift warehouse, covering section-level product engagement and app performance, plus a scheduled job that posts new-build feature performance and build-over-build stats to a Slack channel every morning — so the whole team starts the day with the same read on release health, without anyone pulling a report.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Hex</span><span class="tl-tag">Amazon Redshift</span>
-          <span class="tl-tag">SQL</span><span class="tl-tag">KPI Dashboards</span>
-          <span class="tl-tag">Slack Automation</span><span class="tl-tag">Scheduled Jobs</span>
-        </div>
-      </div>
-
-      <div class="project-card tool-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128269;</div>
-          <div>
-            <h3 class="project-name">Analytics Event Scanner</h3>
-            <div class="project-company">Agentic automation</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Parses every analytics event across the project and automatically tracks additions, updates, and deletions per app version with last-modified timestamps — eliminating manual audit overhead entirely.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Claude</span><span class="tl-tag">ChatGPT</span>
-          <span class="tl-tag">Script Automation</span>
-        </div>
-      </div>
-
-      <div class="project-card tool-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#11014;</div>
-          <div>
-            <h3 class="project-name">SDK Migration Tool</h3>
-            <div class="project-company">Agentic automation</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Scans project configuration, detects required target SDK changes, and auto-generates a structured HTML document with step-by-step upgrade instructions — cutting engineer ramp-up time on SDK upgrades. A companion scanner flags code affected by the target SDK bump.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Target SDK</span><span class="tl-tag">Gradle</span>
-          <span class="tl-tag">Doc Generation</span>
-        </div>
-      </div>
-
-      <div class="project-card tool-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128221;</div>
-          <div>
-            <h3 class="project-name">Documentation Pipeline</h3>
-            <div class="project-company">Slite</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Scripts scan live project metadata and push technical details — architecture, dependencies, event schemas — straight to Slite pages without manual intervention, so documentation stops drifting from the codebase.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Slite</span><span class="tl-tag">Agentic Automation</span>
-          <span class="tl-tag">Doc Generation</span>
-        </div>
-      </div>
-
-      <div class="project-card tool-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#9989;</div>
-          <div>
-            <h3 class="project-name">Code Review Skill</h3>
-            <div class="project-company">Claude Code skill</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Runs on commit or push and reviews the current diff against Android coding standards and team conventions &mdash; flagging work sitting on the main thread that belongs on a background dispatcher, and scanning for ANR- and crash-prone patterns before the change ever reaches a human reviewer.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Claude Code Skills</span><span class="tl-tag">Code Review</span>
-          <span class="tl-tag">ANR Detection</span><span class="tl-tag">Android Standards</span>
-        </div>
-      </div>
-
-      <div class="project-card tool-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128176;</div>
-          <div>
-            <h3 class="project-name">Monetization Review Skill</h3>
-            <div class="project-company">Claude Code skill</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Audits AdMob and AppLovin integration on every change &mdash; placements, event wiring, and callback coverage &mdash; against each network's own best practices, so a missed callback or unhandled ad lifecycle event surfaces at review time instead of showing up later as a gap in revenue reporting.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Claude Code Skills</span><span class="tl-tag">AdMob</span>
-          <span class="tl-tag">AppLovin</span><span class="tl-tag">Ad Placement Scanner</span>
-        </div>
-      </div>
-
-      <div class="project-card tool-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128279;</div>
-          <div>
-            <h3 class="project-name">Keyboard Parity Skill</h3>
-            <div class="project-company">Claude Code skill</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Watches the launcher repo for event parameters, constants, and property changes that also need to land in the keyboard repo. When it detects drift, it writes a standalone Markdown report on commit or push for a developer to review and apply &mdash; turning a silent cross-repo failure mode into an explicit checklist.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">Claude Code Skills</span><span class="tl-tag">Cross-repo Parity</span>
-          <span class="tl-tag">Static Analysis</span>
-        </div>
-      </div>
-
-      <div class="project-card tool-card reveal">
-        <div class="project-header">
-          <div class="project-icon">&#128260;</div>
-          <div>
-            <h3 class="project-name">Keyboard Release Automation</h3>
-            <div class="project-company">Upstream merge &middot; AAR pipeline</div>
-          </div>
-        </div>
-        <p class="project-desc">
-          Automates pulling upstream HeliBoard changes into our keyboard repo: it tracks which code is custom, leaves those features untouched, and resolves most merge conflicts on its own. A set of AI-driven commands then covers the release path end to end &mdash; run the keyboard standalone, switch the module from app to library and build the AAR, bump version code and name, drop the AAR into the launcher project and update its Gradle to match, then revert the library changes once the release ships.
-        </p>
-        <div class="tool-tags">
-          <span class="tl-tag">HeliBoard</span><span class="tl-tag">Merge Automation</span>
-          <span class="tl-tag">AAR</span><span class="tl-tag">Gradle</span>
-          <span class="tl-tag">Release Engineering</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="gradient-divider"></div>
-
-<!-- ═══════════════════════════════ CONTACT ═════════════════════════════ -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-inner reveal">
-      <div class="section-label">Get In Touch</div>
-      <h2 class="section-title">Let's Work Together</h2>
-      <p class="section-subtitle">
-        Always glad to talk Android architecture, Compose migrations, mentoring — or anything else worth building. The fastest way to reach me is email.
-      </p>
-
-      <div class="contact-cards">
-        <a href="mailto:vanditpatel067@gmail.com" class="contact-card">
-          <div class="contact-card-icon" aria-hidden="true">&#9993;</div>
-          <div class="contact-card-label">Email</div>
-          <div class="contact-card-value">vanditpatel067@gmail.com</div>
-        </a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Philadelphia%2C+PA" target="_blank" rel="noopener" class="contact-card">
-          <div class="contact-card-icon" aria-hidden="true">&#128205;</div>
-          <div class="contact-card-label">Location</div>
-          <div class="contact-card-value">Philadelphia, PA</div>
-        </a>
-        <a href="https://www.linkedin.com/in/vanditkumarpatel/" target="_blank" rel="noopener" class="contact-card">
-          <div class="contact-card-icon" aria-hidden="true">&#128188;</div>
-          <div class="contact-card-label">LinkedIn</div>
-          <div class="contact-card-value">in/vanditkumarpatel</div>
-        </a>
-        <a href="https://github.com/vandit067" target="_blank" rel="noopener" class="contact-card">
-          <div class="contact-card-icon" aria-hidden="true">&#128187;</div>
-          <div class="contact-card-label">GitHub</div>
-          <div class="contact-card-value">github.com/vandit067</div>
-        </a>
-      </div>
-
-      <a href="mailto:vanditpatel067@gmail.com" class="contact-cta">Send Me an Email</a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════ FOOTER ══════════════════════════════ -->
-<footer>
-  <p>Designed &amp; built by <span>Vanditkumar Patel</span> · Philadelphia, PA</p>
-  <p style="margin-top:6px;">Android &middot; Kotlin &middot; Jetpack Compose &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/vanditkumarpatel/" target="_blank" rel="noopener" style="color:var(--blue)">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/vandit067" target="_blank" rel="noopener" style="color:var(--blue)">github.com/vandit067</a></p>
-</footer>
-
-<!-- ═══════════════════════ STRUCTURED DATA (SEO) ═══════════════════════ -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Vanditkumar Patel",
-  "url": "https://vandit067.github.io/",
-  "image": "https://avatars.githubusercontent.com/u/11062076?v=4&s=460",
-  "jobTitle": "Senior Android Developer",
-  "email": "mailto:vanditpatel067@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Philadelphia",
-    "addressRegion": "PA",
-    "addressCountry": "US"
-  },
-  "knowsAbout": [
-    "Android",
-    "Kotlin",
-    "Jetpack Compose",
-    "Mobile Architecture",
-    "CI/CD"
-  ],
-  "sameAs": [
-    "https://www.linkedin.com/in/vanditkumarpatel/",
-    "https://github.com/vandit067"
-  ]
-}
-</script>
-
-<!-- ═══════════════════════════════ SCRIPTS ══════════════════════════════ -->
-<script>
-  // ── Hamburger menu ──────────────────────────────────────
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobile-menu');
-
-  function setMenu(open) {
-    mobileMenu.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', String(open));
-    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-
-  hamburger.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
-  document.querySelectorAll('.mobile-link').forEach(l =>
-    l.addEventListener('click', () => setMenu(false))
-  );
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-      setMenu(false);
-      hamburger.focus();
-    }
-  });
-
-  // ── Typewriter effect ───────────────────────────────────
-  const roles = [
-    'Senior Android Developer',
-    'Kotlin & Jetpack Compose Expert',
-    'Mobile App Architect',
-    'CI/CD & Automation Practitioner',
-    'Agentic Tools Builder'
-  ];
-  let ri = 0, ci = 0, deleting = false;
-  const tw = document.getElementById('typewriter');
-
-  function typeLoop() {
-    const current = roles[ri];
-    if (!deleting) {
-      tw.textContent = current.slice(0, ci + 1);
-      ci++;
-      if (ci === current.length) {
-        deleting = true;
-        setTimeout(typeLoop, 1800);
-        return;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
       }
-    } else {
-      tw.textContent = current.slice(0, ci - 1);
-      ci--;
-      if (ci === 0) {
-        deleting = false;
-        ri = (ri + 1) % roles.length;
+
+      const roles = [
+        "Senior Android Developer",
+        "Kotlin & Jetpack Compose Architect",
+        "Release Stability & AI Tooling Builder"
+      ];
+      const typeEl = document.getElementById("typewriterText");
+      if (prefersReducedMotion) {
+        typeEl.textContent = roles[0];
+      } else {
+        let roleIndex = 0;
+        let charIndex = roles[0].length;
+        let isDeleting = true;
+
+        function tickTypewriter() {
+          const currentRole = roles[roleIndex];
+          charIndex += isDeleting ? -1 : 1;
+          typeEl.textContent = currentRole.slice(0, charIndex);
+          if (!isDeleting && charIndex === currentRole.length) {
+            isDeleting = true;
+            setTimeout(tickTypewriter, 1900);
+            return;
+          }
+          if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+          }
+          setTimeout(tickTypewriter, isDeleting ? 34 : 62);
+        }
+
+        setTimeout(tickTypewriter, 1600);
       }
-    }
-    setTimeout(typeLoop, deleting ? 45 : 75);
-  }
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) tw.textContent = roles[0];
-  else typeLoop();
-
-  // ── Scroll reveal ───────────────────────────────────────
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        io.unobserve(e.target);
+      const themeButtons = document.querySelectorAll(".theme-btn");
+      function setTheme(theme, persist = true) {
+        if (!supportedThemes.includes(theme)) return;
+        root.dataset.theme = theme;
+        themeButtons.forEach((button) => {
+          const active = button.dataset.setTheme === theme;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        if (persist) {
+          try {
+            localStorage.setItem("vp-theme", theme);
+          } catch {
+            showToast("Theme changed, but this browser cannot save the preference.");
+          }
+        }
       }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      try {
+        const savedTheme = localStorage.getItem("vp-theme");
+        if (savedTheme && supportedThemes.includes(savedTheme)) setTheme(savedTheme, false);
+      } catch {
+        showToast("Theme preference is unavailable; using the default theme.");
+      }
 
-  // ── Active nav link ─────────────────────────────────────
-  // Observer-based rather than a scroll handler: reading offsetTop for every
-  // section on each scroll event forces a synchronous layout several times a
-  // frame, which is the main source of scroll jank on mobile.
-  const navLinks = document.querySelectorAll('.nav-links a');
-  const sections = document.querySelectorAll('section[id]');
-  const visible = new Set();
+      themeButtons.forEach((button) => {
+        button.addEventListener("click", () => setTheme(button.dataset.setTheme));
+      });
 
-  function paintActive() {
-    // Topmost section currently on screen wins.
-    let current = '';
-    sections.forEach(s => {
-      if (!current && visible.has(s.id)) current = s.id;
-    });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
-    });
-  }
+      window.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "mouse" && !prefersReducedMotion) {
+          root.style.setProperty("--mouse-x", `${event.clientX}px`);
+          root.style.setProperty("--mouse-y", `${event.clientY}px`);
+        }
+      }, { passive: true });
 
-  const navH = parseInt(getComputedStyle(document.documentElement)
-    .getPropertyValue('--nav-h'), 10) || 64;
+      const progressBar = document.getElementById("scrollProgress");
+      function updateScrollProgress() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = `${maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0}%`;
+      }
 
-  const navIO = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) visible.add(e.target.id);
-      else visible.delete(e.target.id);
-    });
-    paintActive();
-  }, { rootMargin: (-(navH + 40)) + 'px 0px -60% 0px' });
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+      window.addEventListener("resize", updateScrollProgress);
+      updateScrollProgress();
 
-  sections.forEach(s => navIO.observe(s));
-</script>
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileNav = document.getElementById("mobileNav");
+      function setMenu(open) {
+        mobileNav.classList.toggle("open", open);
+        menuToggle.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      }
 
+      menuToggle.addEventListener("click", () => setMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
+      mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mobileNav.classList.contains("open")) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+
+      const tabButtons = [...document.querySelectorAll(".tab-btn")];
+      const tabPanels = [...document.querySelectorAll(".tab-panel")];
+      function activateTab(button, moveFocus = false) {
+        tabButtons.forEach((candidate) => {
+          const active = candidate === button;
+          candidate.classList.toggle("active", active);
+          candidate.setAttribute("aria-selected", String(active));
+          candidate.tabIndex = active ? 0 : -1;
+        });
+        tabPanels.forEach((panel) => panel.classList.toggle("active", panel.id === button.dataset.tab));
+        if (moveFocus) button.focus();
+      }
+
+      tabButtons.forEach((button, index) => {
+        button.addEventListener("click", () => activateTab(button));
+        button.addEventListener("keydown", (event) => {
+          let nextIndex;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabButtons.length;
+          else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = tabButtons.length - 1;
+          else return;
+          event.preventDefault();
+          activateTab(tabButtons[nextIndex], true);
+        });
+      });
+
+      const reveals = document.querySelectorAll(".reveal");
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        reveals.forEach((element) => element.classList.add("visible"));
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach((element) => observer.observe(element));
+      }
+
+      const copyButton = document.getElementById("copyEmailBtn");
+      copyButton.addEventListener("click", async () => {
+        const email = "vanditpatel067@gmail.com";
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const helper = document.createElement("textarea");
+            helper.value = email;
+            helper.setAttribute("readonly", "");
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.select();
+            const copied = document.execCommand("copy");
+            helper.remove();
+            if (!copied) throw new Error("Clipboard copy command was rejected.");
+          }
+          showToast(`Copied ${email} to clipboard.`);
+        } catch {
+          showToast(`Could not copy automatically. Email: ${email}`);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
