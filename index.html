@@ -10,11 +10,11 @@
   <meta property="og:title" content="Vanditkumar Patel | Senior Android Developer" />
   <meta property="og:description" content="15+ years building high-performance Kotlin & Jetpack Compose applications, release stability systems, and AI-assisted developer tooling." />
   <meta property="og:url" content="https://vandit067.github.io/" />
-  <meta property="og:image" content="https://vandit067.github.io/og-preview.png" />
+  <meta property="og:image" content="https://vandit067.github.io/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Vanditkumar Patel | Senior Android Developer" />
   <meta name="twitter:description" content="Kotlin · Jetpack Compose · Clean Architecture · AI Developer Tooling" />
-  <meta name="twitter:image" content="https://vandit067.github.io/og-preview.png" />
+  <meta name="twitter:image" content="https://vandit067.github.io/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='system-ui,sans-serif' font-weight='800' font-size='28'%3EVP%3C/text%3E%3C/svg%3E" />
   <style>
     :root, [data-theme="cyber"] {
@@ -367,7 +367,7 @@
           <button class="theme-btn" data-set-theme="amber" style="background:#fbbf24" title="Sunset Amber"></button>
           <button class="theme-btn" data-set-theme="daylight" style="background:#f8fafc;border:1px solid #94a3b8" title="Clean Daylight"></button>
         </div>
-        <a href="./Vanditkumar_Patel_Resume.pdf" download class="btn" style="padding:0.42rem 0.8rem;font-size:0.84rem;">Resume</a>
+        <a href="./Vanditkumar%20Patel%20-%20Senior%20Android%20Engineer%20Resume.pdf" download class="btn" style="padding:0.42rem 0.8rem;font-size:0.84rem;">Resume</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
@@ -383,7 +383,7 @@
           <div class="typewriter-line"><span id="typewriterText">Senior Android Developer</span><span class="cursor"></span></div>
           <p class="lead">Senior Android Developer based in Philadelphia, PA with 15+ years building high-scale Kotlin and Jetpack Compose applications for millions of users at Comcast, Elsevier, and Reachmobi—specializing in clean architecture, release stability, and AI-assisted developer tooling.</p>
           <div class="cta-row">
-            <a href="./Vanditkumar_Patel_Resume.pdf" download class="btn btn-primary">Download Resume</a>
+            <a href="./Vanditkumar%20Patel%20-%20Senior%20Android%20Engineer%20Resume.pdf" download class="btn btn-primary">Download Resume</a>
             <a href="#contact" class="btn">Get In Touch</a>
             <a href="https://linkedin.com/in/vanditkumarpatel" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
             <a href="https://github.com/vandit067" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
@@ -400,7 +400,7 @@
           <div class="avatar-ring-wrap">
             <div class="avatar-ring">
               <div class="avatar-inner">
-                <img id="profilePhoto" src="./profile.jpg" alt="Vanditkumar Patel" />
+                <img id="profilePhoto" src="./profile.jpeg" alt="Vanditkumar Patel" />
                 <div class="avatar-fallback" id="avatarFallback">
                   <span class="monogram">VP</span>
                   <span class="sub">ANDROID</span>
@@ -678,7 +678,7 @@
         <div class="cta-row" style="margin-bottom:0;">
           <a href="mailto:vanditpatel067@gmail.com" class="btn btn-primary">Email vanditpatel067@gmail.com</a>
           <button type="button" class="btn" id="copyEmailBtn">Copy Email</button>
-          <a href="./Vanditkumar_Patel_Resume.pdf" download class="btn">Download Resume</a>
+          <a href="./Vanditkumar%20Patel%20-%20Senior%20Android%20Engineer%20Resume.pdf" download class="btn">Download Resume</a>
           <a href="https://linkedin.com/in/vanditkumarpatel" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
           <a href="https://github.com/vandit067" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
         </div>
@@ -706,18 +706,11 @@
         });
       });
 
-      // Profile Photo Fallback Chain (./profile.jpg -> ./1000157597.jpg -> VP monogram)
       const photo = document.getElementById('profilePhoto');
       const fallback = document.getElementById('avatarFallback');
-      let triedAlt = false;
       photo.addEventListener('error', () => {
-        if (!triedAlt) {
-          triedAlt = true;
-          photo.src = './1000157597.jpg';
-        } else {
-          photo.style.display = 'none';
-          fallback.style.display = 'flex';
-        }
+        photo.style.display = 'none';
+        fallback.style.display = 'flex';
       });
 
       // Typewriter Effect
