@@ -9,68 +9,96 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #080D1A; --card: #141F35; --border: #1E2D47;
-    --blue: #3B82F6; --purple: #8B5CF6; --cyan: #22D3EE; --green: #10B981;
+    --bg: #071321; --border: rgba(56,189,248,0.7);
+    --blue: #38BDF8; --purple: #818CF8; --cyan: #42DCE5; --green: #43D6B0;
     --text: #F1F5F9; --muted: #94A3B8;
   }
   body {
     width: 1200px; height: 630px;
-    background: var(--bg);
+    background:
+      radial-gradient(ellipse at 12% 54%, rgba(0,177,226,0.22), transparent 35%),
+      radial-gradient(ellipse at 100% 12%, rgba(16,185,129,0.22), transparent 38%),
+      radial-gradient(ellipse at 55% 110%, rgba(56,189,248,0.1), transparent 45%),
+      var(--bg);
     font-family: 'Inter', sans-serif;
     color: var(--text);
     position: relative;
     overflow: hidden;
-    display: flex;
+    display: grid;
+    grid-template-columns: 760px 240px;
     align-items: center;
-    gap: 64px;
-    padding: 0 80px;
+    gap: 48px;
+    padding: 0 64px;
   }
-  .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.28; }
-  .o1 { width: 620px; height: 620px; background: var(--blue);   top: -220px; left: -160px; }
-  .o2 { width: 520px; height: 520px; background: var(--purple); bottom: -200px; right: 120px; }
-  .o3 { width: 340px; height: 340px; background: var(--cyan);   top: 150px; right: -90px; }
-
-  .content { position: relative; z-index: 2; flex: 1; }
-
-  .badge {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: rgba(59,130,246,0.12);
-    border: 1px solid rgba(59,130,246,0.35);
-    border-radius: 50px; padding: 8px 20px;
-    font-size: 19px; font-weight: 500; color: var(--cyan);
-    margin-bottom: 28px;
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(125,170,190,0.38) 1px, transparent 1.4px);
+    background-size: 24px 24px;
+    opacity: 0.26;
+    mask-image: radial-gradient(ellipse at center, #000 0%, transparent 88%);
   }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  .circuit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.62;
+    filter: drop-shadow(0 0 5px rgba(34,211,238,0.35));
+  }
+  .circuit path, .circuit circle {
+    fill: none;
+    stroke: url(#circuit-gradient);
+    stroke-width: 2;
+  }
+  .circuit circle { fill: var(--cyan); }
+
+  .content { position: relative; z-index: 2; flex: 1; min-width: 0; }
+
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--cyan); font-size: 15px; font-weight: 600;
+    letter-spacing: 1.4px; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
 
   h1 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 82px; font-weight: 700; line-height: 1.05;
-    letter-spacing: -1px;
+    font-size: 58px; font-weight: 700; line-height: 1.05;
+    letter-spacing: -2px; white-space: nowrap;
   }
   h1 span {
-    background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 55%, var(--cyan) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    color: #fff;
   }
   .role {
-    font-size: 30px; font-weight: 600; color: var(--cyan);
-    margin-top: 18px;
+    font-size: 28px; font-weight: 500; color: var(--cyan);
+    margin-top: 12px;
   }
-  .desc {
-    font-size: 21px; color: var(--muted); line-height: 1.5;
-    margin-top: 18px; max-width: 620px;
+  .skills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 26px;
   }
-  .foot {
-    display: flex; align-items: center; gap: 14px;
-    margin-top: 34px; font-size: 20px; font-weight: 500; color: var(--muted);
+  .skill {
+    border: 2px solid rgba(56,189,248,0.82);
+    border-radius: 24px; padding: 7px 14px;
+    color: var(--cyan); background: rgba(7,19,33,0.5);
+    font-size: 16px; font-weight: 500; white-space: nowrap;
   }
-  .foot b { color: var(--text); font-weight: 600; }
-  .sep { color: var(--border); }
+  .skill:nth-child(n+3) { border-color: rgba(67,214,176,0.82); color: var(--green); }
+  .stats {
+    margin-top: 22px; color: var(--muted); font-size: 16px;
+    font-weight: 500; letter-spacing: 0.2px;
+  }
+  .stats strong { color: var(--text); font-weight: 600; }
+  .stats span { color: var(--cyan); padding: 0 8px; }
 
   .avatar-ring {
     position: relative; z-index: 2;
-    width: 300px; height: 300px; border-radius: 50%;
-    padding: 5px;
-    background: linear-gradient(135deg, var(--blue), var(--purple), var(--cyan));
+    width: 230px; height: 230px; border-radius: 50%;
+    padding: 5px; box-shadow: 0 0 55px rgba(56,189,248,0.2);
+    background: linear-gradient(135deg, var(--blue), var(--cyan), var(--green));
     flex-shrink: 0;
   }
   .avatar-ring img {
@@ -81,22 +109,36 @@
 </style>
 </head>
 <body>
-  <div class="orb o1"></div>
-  <div class="orb o2"></div>
-  <div class="orb o3"></div>
+  <svg class="circuit" viewBox="0 0 1200 630" aria-hidden="true">
+    <defs>
+      <linearGradient id="circuit-gradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#38bdf8" />
+        <stop offset="1" stop-color="#43d6b0" />
+      </linearGradient>
+    </defs>
+    <path d="M0 500h50l40 40v90M0 580h52l58-58h78l32-32h140M150 630v-64l42-42" />
+    <path d="M1200 60h-76l-34 34h-86l-48 48h-78M1200 150h-92l-32 32v74l-40 40v84M1132 0v66l-34 34v54" />
+    <circle cx="90" cy="540" r="6" /><circle cx="110" cy="522" r="6" />
+    <circle cx="192" cy="526" r="6" /><circle cx="332" cy="490" r="6" />
+    <circle cx="1024" cy="142" r="7" /><circle cx="1108" cy="150" r="6" />
+    <circle cx="968" cy="142" r="6" /><circle cx="1132" cy="66" r="6" />
+  </svg>
 
   <div class="content">
-    <div class="badge"><span class="dot"></span> Android &middot; Kotlin &middot; Jetpack Compose</div>
+    <div class="eyebrow"><span class="dot"></span> Android Engineering &middot; Philadelphia, PA</div>
     <h1>Vanditkumar <span>Patel</span></h1>
     <div class="role">Senior Android Developer</div>
-    <div class="desc">15+ years building high-performance Android apps for millions of users at Comcast &amp; Elsevier.</div>
-    <div class="foot">
-      <b>Kotlin</b> <span class="sep">·</span> <b>Jetpack Compose</b> <span class="sep">·</span> <b>Clean Architecture</b>
+    <div class="skills">
+      <span class="skill">Kotlin</span>
+      <span class="skill">Jetpack Compose</span>
+      <span class="skill">Clean Architecture</span>
+      <span class="skill">AI Tooling</span>
     </div>
+    <div class="stats"><strong>15+ years</strong><span>·</span><strong>10M+ downloads</strong><span>·</span>Comcast &amp; Elsevier</div>
   </div>
 
   <div class="avatar-ring">
-    <img src="https://avatars.githubusercontent.com/u/11062076?v=4&s=460" alt="" />
+    <img src="../profile.jpeg" alt="" />
   </div>
 </body>
 </html>
