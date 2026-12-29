@@ -499,8 +499,8 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.79rem; color: var(--secondary);
     }
     [data-theme="daylight"] .sample-box { background: rgba(241, 245, 249, 0.95); }
-    .tool-grid { align-items: stretch; grid-auto-rows: 1fr; }
-    .tool-card { display: flex; flex-direction: column; min-height: 100%; }
+    .tool-grid { align-items: stretch; }
+    .tool-card { display: flex; flex-direction: column; }
     .tool-card-kicker {
       color: var(--primary); font-size: 0.69rem; font-weight: 700;
       letter-spacing: 0.12em; text-transform: uppercase;
@@ -521,6 +521,70 @@
     .tool-screenshot figcaption {
       padding: 0.55rem 0.7rem; color: var(--muted); font-size: 0.78rem;
     }
+    .tool-dashboard-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-top: auto;
+    }
+    .tool-dashboard-actions .tag { margin: 0; }
+    .dashboard-preview-details { margin: 0 0 0.85rem; }
+    .dashboard-preview-details summary {
+      color: var(--primary); cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+    .dashboard-preview-details p { margin: 0.55rem 0; color: var(--muted); font-size: 0.82rem; }
+    .dashboard-preview-details .tags { gap: 0.35rem; margin-top: 0.55rem; }
+    .dashboard-preview-details .tag { margin: 0; }
+    .dashboard-preview-dialog {
+      width: min(1100px, calc(100vw - 2rem)); max-width: none; max-height: calc(100vh - 2rem);
+      margin: auto; padding: 0; overflow: hidden;
+      border: 1px solid var(--border-strong); border-radius: 20px;
+      background: var(--bg); color: var(--text);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+    }
+    .dashboard-preview-dialog::backdrop {
+      background: rgba(2, 6, 14, 0.82); backdrop-filter: blur(8px);
+    }
+    .dashboard-preview-content { max-height: calc(100vh - 2rem); overflow: auto; padding: 1.15rem; }
+    .dashboard-preview-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;
+    }
+    .dashboard-preview-header h2 { margin: 0.25rem 0; font-size: clamp(1.15rem, 3vw, 1.55rem); }
+    .dashboard-preview-header p { color: var(--muted); font-size: 0.82rem; }
+    .dashboard-preview-close {
+      flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--bg-card); color: var(--text); cursor: pointer; font-size: 1.3rem;
+    }
+    .dashboard-preview-views { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+    .dashboard-preview-views button {
+      padding: 0.48rem 0.82rem; border: 1px solid var(--border); border-radius: 999px;
+      background: var(--bg-card); color: var(--muted); cursor: pointer;
+      font: inherit; font-size: 0.8rem; font-weight: 600;
+    }
+    .dashboard-preview-views button[aria-pressed="true"] {
+      border-color: var(--border-strong); background: var(--bg-card-inner); color: var(--primary);
+    }
+    .dashboard-preview-frame {
+      display: grid; place-items: center; min-height: 180px; overflow: hidden;
+      border: 1px solid var(--border); border-radius: 12px; background: #060a14;
+    }
+    .dashboard-preview-frame img { display: block; max-width: 100%; max-height: 64vh; width: auto; height: auto; }
+    .dashboard-preview-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; margin-top: 0.8rem;
+    }
+    .dashboard-preview-footer p { color: var(--muted); font-size: 0.78rem; }
+    .dashboard-preview-footer nav { display: flex; gap: 0.45rem; }
+    .dashboard-preview-footer button {
+      padding: 0.42rem 0.7rem; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--bg-card); color: var(--text); cursor: pointer; font: inherit; font-size: 0.78rem;
+    }
+    @media (max-width: 600px) {
+      .dashboard-preview-content { padding: 0.85rem; }
+      .dashboard-preview-frame img { max-height: 54vh; }
+      .dashboard-preview-dialog--long .dashboard-preview-frame img { max-height: none; }
+      .dashboard-preview-footer { align-items: flex-start; flex-direction: column; }
+      .dashboard-preview-footer nav { width: 100%; }
+      .dashboard-preview-footer button { flex: 1; }
+    }
+    .dashboard-preview-dialog--long .dashboard-preview-frame img { max-height: none; }
 
     footer {
       border-top: 1px solid var(--border); text-align: center;
@@ -905,67 +969,351 @@
       <div class="eyebrow reveal">Developer Leverage</div>
       <h2 class="reveal" style="--delay:60ms;">Internal Tooling I've Built</h2>
       <div class="filter-bar reveal" id="toolFilters" style="--delay:100ms;">
-        <button type="button" class="filter-btn active" data-filter="all">All Tools (9)</button>
-        <button type="button" class="filter-btn" data-filter="release">Release &amp; Telemetry (3)</button>
+        <button type="button" class="filter-btn active" data-filter="all">All Tools (13)</button>
+        <button type="button" class="filter-btn" data-filter="release">Release &amp; Telemetry (6)</button>
         <button type="button" class="filter-btn" data-filter="skills">AI Review &amp; Parity Skills (3)</button>
-        <button type="button" class="filter-btn" data-filter="automation">Analytics &amp; Automation (3)</button>
+        <button type="button" class="filter-btn" data-filter="automation">Analytics &amp; Automation (4)</button>
       </div>
       <div class="grid-3 tool-grid" id="toolsGrid">
-        <div class="card tool-card reveal" data-cat="release" style="--delay:0ms;">
-          <div class="tool-card-kicker">Release &amp; Telemetry</div>
-          <h3>1. Release Stability Tool</h3>
-          <p style="color:var(--muted);font-size:0.9rem;">Aggregates Bugsnag and Google Play Vitals WoW/MoM crash and ANR trends into a data-backed go/no-go release verdict.</p>
-          <div class="sample-box">Verdict: SHIP | Crash-free: 99.84% (+0.12% WoW)</div>
-        </div>
-        <div class="card tool-card reveal" data-cat="automation" style="--delay:50ms;">
+        <div class="card tool-card reveal" data-cat="automation" style="--delay:0ms;">
           <div class="tool-card-kicker">Analytics &amp; Automation</div>
-          <h3>2. Product KPI Dashboard &amp; Digest</h3>
-          <p style="color:var(--muted);font-size:0.9rem;">Hex and Redshift warehouse dashboards paired with an automated morning Slack brief summarizing build-over-build engagement.</p>
-          <div class="sample-box">08:30 AM Slack Bot → D1 Retention &amp; ANR Delta</div>
+          <h3>1. BKEL Build Health Dashboard</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">A daily build-health workspace linking release outcomes with product trends, monetization, engagement, and device health.</p>
+          <div class="tool-dashboard-actions">
+            <button type="button" class="btn" id="openDashboardPreview" aria-haspopup="dialog" aria-controls="dashboardPreview">Explore 7 dashboard sections</button>
+            <span class="tag">Selected screens</span>
+          </div>
+        </div>
+        <div class="card tool-card reveal" data-cat="release" style="--delay:50ms;">
+          <div class="tool-card-kicker">Release &amp; Telemetry</div>
+          <h3>2. BKEL Release Impact Dashboard</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Compares each release with its predecessor across five guard KPIs, with release-ticket findings, cross-release trends, and focused follow-up analysis.</p>
+          <div class="tool-dashboard-actions">
+            <button type="button" class="btn" id="openReleaseImpactPreview" aria-haspopup="dialog" aria-controls="releaseImpactPreview">Explore 8 dashboard sections</button>
+            <span class="tag">Selected screens</span>
+          </div>
         </div>
         <div class="card tool-card reveal" data-cat="release" style="--delay:100ms;">
           <div class="tool-card-kicker">Release &amp; Telemetry</div>
-          <h3>3. Analytics Event Scanner</h3>
-          <p style="color:var(--muted);font-size:0.9rem;">Static AST/code scanner auditing analytics event names, payload schemas, and missing screen-view triggers before release.</p>
-          <div class="sample-box">48 Events Verified · 0 Schema Mismatches</div>
+          <h3>3. BKEL Release QA Dashboard</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Runs release readiness from test APK builds and device checks through event verification, open flags, and team-ready handoff notes.</p>
+          <div class="tool-dashboard-actions">
+            <button type="button" class="btn" id="openReleaseQAPreview" aria-haspopup="dialog" aria-controls="releaseQAPreview">Explore QA gallery</button>
+            <span class="tag">Selected screens</span>
+          </div>
         </div>
         <div class="card tool-card reveal" data-cat="release" style="--delay:150ms;">
           <div class="tool-card-kicker">Release &amp; Telemetry</div>
-          <h3>4. SDK Migration Tool</h3>
-          <p style="color:var(--muted);font-size:0.9rem;">Automated dependency and API diff checker streamlining major AndroidX, Gradle, and ad-mediation SDK upgrades.</p>
-          <div class="sample-box">14 Deprecated Calls Flagged &amp; Mapped</div>
+          <h3>4. PhoneBench</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Tests Android builds on matching emulators or a connected phone, checking screens, analytics events, and KPIs with screenshot-backed reports.</p>
+          <div class="tool-dashboard-actions">
+            <button type="button" class="btn" id="openPhoneBenchPreview" aria-haspopup="dialog" aria-controls="phoneBenchPreview">Explore 9 PhoneBench views</button>
+            <span class="tag">Selected screens</span>
+          </div>
         </div>
         <div class="card tool-card reveal" data-cat="automation" style="--delay:200ms;">
           <div class="tool-card-kicker">Analytics &amp; Automation</div>
-          <h3>5. Documentation Pipeline</h3>
-          <p style="color:var(--muted);font-size:0.9rem;">Generates up-to-date architecture diagrams, module dependency maps, and onboarding guides directly from repository metadata.</p>
-          <div class="sample-box">Synced 18 Modules → Architecture Docs Updated</div>
+          <h3>5. BKEL Work Log Dashboard</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Connects weekly work, shipped tickets, and release-impact findings in one searchable work log.</p>
+          <div class="tool-dashboard-actions">
+            <button type="button" class="btn" id="openBkelWorkLogPreview" aria-haspopup="dialog" aria-controls="bkelWorkLogPreview">Explore 5 work-log sections</button>
+            <span class="tag">Selected screens</span>
+          </div>
         </div>
-        <div class="card tool-card reveal" data-cat="skills" style="--delay:250ms;">
-          <div class="tool-card-kicker">AI Review &amp; Parity Skills</div>
-          <h3>6. Code Review Skill</h3>
-          <p style="color:var(--muted);font-size:0.9rem;">Claude Code pre-commit/push skill catching main-thread disk/network I/O, lifecycle leaks, and coroutine scope anti-patterns.</p>
-          <div class="sample-box">0 Main-Thread Violations · Ready to Push</div>
+        <div class="card tool-card reveal" data-cat="release" style="--delay:250ms;">
+          <div class="tool-card-kicker">Release &amp; Telemetry</div>
+          <h3>6. Release Stability Tool</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Aggregates Bugsnag and Google Play Vitals WoW/MoM crash and ANR trends into a data-backed go/no-go release verdict.</p>
+          <div class="sample-box">Verdict: SHIP | Crash-free: 99.84% (+0.12% WoW)</div>
         </div>
-        <div class="card tool-card reveal" data-cat="skills" style="--delay:300ms;">
-          <div class="tool-card-kicker">AI Review &amp; Parity Skills</div>
-          <h3>7. Monetization Review Skill</h3>
-          <p style="color:var(--muted);font-size:0.9rem;">Audits AdMob, AppLovin, and mediation callback lifecycles, ad-unit IDs, and frequency caps on every pull request.</p>
-          <div class="sample-box">AdMob + AppLovin Callbacks Verified</div>
+        <div class="card tool-card reveal" data-cat="release" style="--delay:300ms;">
+          <div class="tool-card-kicker">Release &amp; Telemetry</div>
+          <h3>7. Analytics Event Scanner</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Static AST/code scanner auditing analytics event names, payload schemas, and missing screen-view triggers before release.</p>
+          <div class="sample-box">48 Events Verified · 0 Schema Mismatches</div>
         </div>
-        <div class="card tool-card reveal" data-cat="skills" style="--delay:350ms;">
-          <div class="tool-card-kicker">AI Review &amp; Parity Skills</div>
-          <h3>8. Keyboard Parity Skill</h3>
-          <p style="color:var(--muted);font-size:0.9rem;">Cross-repository validator ensuring shared preferences, themes, and IPC contracts stay in sync between launcher and keyboard apps.</p>
-          <div class="sample-box">Launcher ↔ Keyboard Schema Parity: 100%</div>
+        <div class="card tool-card reveal" data-cat="release" style="--delay:350ms;">
+          <div class="tool-card-kicker">Release &amp; Telemetry</div>
+          <h3>8. SDK Migration Tool</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Automated dependency and API diff checker streamlining major AndroidX, Gradle, and ad-mediation SDK upgrades.</p>
+          <div class="sample-box">14 Deprecated Calls Flagged &amp; Mapped</div>
         </div>
         <div class="card tool-card reveal" data-cat="automation" style="--delay:400ms;">
           <div class="tool-card-kicker">Analytics &amp; Automation</div>
-          <h3>9. Keyboard Release Automation</h3>
+          <h3>9. Documentation Pipeline</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Generates up-to-date architecture diagrams, module dependency maps, and onboarding guides directly from repository metadata.</p>
+          <div class="sample-box">Synced 18 Modules → Architecture Docs Updated</div>
+        </div>
+        <div class="card tool-card reveal" data-cat="skills" style="--delay:450ms;">
+          <div class="tool-card-kicker">AI Review &amp; Parity Skills</div>
+          <h3>10. Code Review Skill</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Claude Code pre-commit/push skill catching main-thread disk/network I/O, lifecycle leaks, and coroutine scope anti-patterns.</p>
+          <div class="sample-box">0 Main-Thread Violations · Ready to Push</div>
+        </div>
+        <div class="card tool-card reveal" data-cat="skills" style="--delay:500ms;">
+          <div class="tool-card-kicker">AI Review &amp; Parity Skills</div>
+          <h3>11. Monetization Review Skill</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Audits AdMob, AppLovin, and mediation callback lifecycles, ad-unit IDs, and frequency caps on every pull request.</p>
+          <div class="sample-box">AdMob + AppLovin Callbacks Verified</div>
+        </div>
+        <div class="card tool-card reveal" data-cat="skills" style="--delay:550ms;">
+          <div class="tool-card-kicker">AI Review &amp; Parity Skills</div>
+          <h3>12. Keyboard Parity Skill</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">Cross-repository validator ensuring shared preferences, themes, and IPC contracts stay in sync between launcher and keyboard apps.</p>
+          <div class="sample-box">Launcher ↔ Keyboard Schema Parity: 100%</div>
+        </div>
+        <div class="card tool-card reveal" data-cat="automation" style="--delay:600ms;">
+          <div class="tool-card-kicker">Analytics &amp; Automation</div>
+          <h3>13. Keyboard Release Automation</h3>
           <p style="color:var(--muted);font-size:0.9rem;">Automates upstream HeliBoard git merges, conflict isolation, and versioned AAR artifact publishing to internal repositories.</p>
           <div class="sample-box">Upstream Synced → keyboard-core-v2.4.1.aar</div>
         </div>
       </div>
+      <dialog class="dashboard-preview-dialog" id="dashboardPreview" aria-labelledby="dashboardPreviewTitle">
+        <div class="dashboard-preview-content">
+          <div class="dashboard-preview-header">
+            <div>
+              <div class="tool-card-kicker">Analytics &amp; Automation · Selected Screens</div>
+              <h2 id="dashboardPreviewTitle">BKEL Build Health Dashboard</h2>
+              <p>Compare a new build with its control, then inspect the release verdict and browser, calendar, cohort, device, and screen-resolution trends.</p>
+            </div>
+            <button type="button" class="dashboard-preview-close" id="closeDashboardPreview" aria-label="Close dashboard preview">×</button>
+          </div>
+          <details class="dashboard-preview-details">
+            <summary>Project scope &amp; tech stack</summary>
+            <p>Compares new and control builds across release stability, retention, monetization, onboarding, app engagement, and device mix.</p>
+            <p>The summary pairs a release verdict with retention, default rate, revenue per daily active user, active users, and acquisition spend. The supporting views break the comparison out by browser, product calendar, cohort outcomes, device and OS, and screen resolution.</p>
+            <p>Built as a Hex custom-code app with React components. Hex notebook queries use Amazon Redshift SQL for warehouse data and DuckDB SQL for smaller summaries, combining Firebase/GA4 BigQuery exports, Google Play Vitals, and paid-acquisition data.</p>
+            <div class="tags" aria-label="Technology stack">
+              <span class="tag">Hex</span>
+              <span class="tag">React</span>
+              <span class="tag">Amazon Redshift SQL</span>
+              <span class="tag">DuckDB SQL</span>
+              <span class="tag">BigQuery</span>
+              <span class="tag">Firebase / GA4</span>
+              <span class="tag">Google Play Vitals</span>
+            </div>
+          </details>
+          <div class="dashboard-preview-views" role="group" aria-label="Choose a dashboard section">
+            <button type="button" data-view-index="0" aria-pressed="true">Summary</button>
+            <button type="button" data-view-index="1" aria-pressed="false">Overview</button>
+            <button type="button" data-view-index="2" aria-pressed="false">Browser</button>
+            <button type="button" data-view-index="3" aria-pressed="false">Product calendar</button>
+            <button type="button" data-view-index="4" aria-pressed="false">Cohort outcomes</button>
+            <button type="button" data-view-index="5" aria-pressed="false">Devices &amp; OS</button>
+            <button type="button" data-view-index="6" aria-pressed="false">Screen resolution</button>
+          </div>
+          <figure class="dashboard-preview-frame">
+            <img id="dashboardPreviewImage" src="./build-health-summary.png" alt="Build health dashboard summary with release and product metrics">
+          </figure>
+          <div class="dashboard-preview-footer">
+            <p id="dashboardPreviewPage">Summary · 1 of 7</p>
+            <nav aria-label="Dashboard screen navigation">
+              <button type="button" id="previousDashboardView">Previous</button>
+              <button type="button" id="nextDashboardView">Next</button>
+            </nav>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="dashboard-preview-dialog dashboard-preview-dialog--long" id="releaseImpactPreview" aria-labelledby="releaseImpactPreviewTitle">
+        <div class="dashboard-preview-content">
+          <div class="dashboard-preview-header">
+            <div>
+              <div class="tool-card-kicker">Release &amp; Telemetry · Selected Screens</div>
+              <h2 id="releaseImpactPreviewTitle">BKEL Release Impact Dashboard</h2>
+              <p>Follow each release from the latest verdict and wins or watch items through KPI trends, ticket findings, and deep dives.</p>
+            </div>
+            <button type="button" class="dashboard-preview-close" id="closeReleaseImpactPreview" aria-label="Close release impact dashboard preview">×</button>
+          </div>
+          <details class="dashboard-preview-details">
+            <summary>Project scope &amp; tech stack</summary>
+            <p>Compares each release with the previous build across five guard KPIs, and connects release-level findings to searchable ticket impact, cross-release trends, and follow-up analysis.</p>
+            <p>The views explain the latest read, compare movement across releases and individual KPIs, and provide searchable ticket findings, per-release comparisons, and follow-up deep dives. The run timeline spans first-day, interim, final, and after-a-week checks.</p>
+            <p>Built with Hex SQL analysis, a Python 3.12 pipeline, and a static HTML, CSS, and vanilla JavaScript page. The supplied project notes also identify Claude Artifact hosting, scheduled tasks, and read-only Trello lookups.</p>
+            <div class="tags" aria-label="Technology stack">
+              <span class="tag">Hex SQL</span>
+              <span class="tag">Python 3.12</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Vanilla JavaScript</span>
+              <span class="tag">Claude Artifact</span>
+              <span class="tag">Scheduled tasks</span>
+              <span class="tag">Trello (read-only)</span>
+            </div>
+          </details>
+          <div class="dashboard-preview-views" role="group" aria-label="Choose a release impact dashboard section">
+            <button type="button" data-view-index="0" aria-pressed="true">Summary</button>
+            <button type="button" data-view-index="1" aria-pressed="false">Overview</button>
+            <button type="button" data-view-index="2" aria-pressed="false">Wins &amp; watch</button>
+            <button type="button" data-view-index="3" aria-pressed="false">Across releases</button>
+            <button type="button" data-view-index="4" aria-pressed="false">Release by release</button>
+            <button type="button" data-view-index="5" aria-pressed="false">Ticket finder</button>
+            <button type="button" data-view-index="6" aria-pressed="false">Comparisons</button>
+            <button type="button" data-view-index="7" aria-pressed="false">Deep dives</button>
+          </div>
+          <figure class="dashboard-preview-frame">
+            <img id="releaseImpactPreviewImage" src="./release-impact-summary.png" alt="Release impact dashboard summary">
+          </figure>
+          <div class="dashboard-preview-footer">
+            <p id="releaseImpactPreviewPage">Summary · 1 of 9</p>
+            <nav aria-label="Release impact dashboard screen navigation">
+              <button type="button" id="previousReleaseImpactView">Previous</button>
+              <button type="button" id="nextReleaseImpactView">Next</button>
+            </nav>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="dashboard-preview-dialog" id="releaseQAPreview" aria-labelledby="releaseQAPreviewTitle">
+        <div class="dashboard-preview-content">
+          <div class="dashboard-preview-header">
+            <div>
+              <div class="tool-card-kicker">Release &amp; Telemetry · Selected Screens</div>
+              <h2 id="releaseQAPreviewTitle">BKEL Release QA Dashboard</h2>
+              <p>Track release status and checks, prepare a test APK, verify events and flags, then package results for the QA handoff.</p>
+            </div>
+            <button type="button" class="dashboard-preview-close" id="closeReleaseQAPreview" aria-label="Close release QA dashboard preview">×</button>
+          </div>
+          <details class="dashboard-preview-details">
+            <summary>Project scope &amp; tech stack</summary>
+            <p>Coordinates release readiness across test APK builds, phone checks, event comparisons, manual flags, QA documents, and team handoff notes.</p>
+            <p>The screens follow a release from its status and verdict through ticket-level checks, build setup, phone-versus-Hex event changes, and manual flags. They also show APK metadata, a QA PDF, Slack-ready notes, and actions queued for automation before results return to the page.</p>
+            <p>The supplied project overview identifies an HTML, CSS, and vanilla JavaScript interface, a Claude Artifact and database, a Claude Code skill, and a workflow using Git, Gradle, adb, and Hex.</p>
+            <div class="tags" aria-label="Technology stack">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Vanilla JavaScript</span>
+              <span class="tag">Claude Artifact + DB</span>
+              <span class="tag">Claude Code skill</span>
+              <span class="tag">Git</span>
+              <span class="tag">Gradle</span>
+              <span class="tag">adb</span>
+              <span class="tag">Hex</span>
+            </div>
+          </details>
+          <div class="dashboard-preview-views" role="group" aria-label="Choose a release QA screen">
+            <button type="button" data-view-index="0" aria-pressed="true">Overview</button>
+            <button type="button" data-view-index="1" aria-pressed="false">Checks</button>
+            <button type="button" data-view-index="2" aria-pressed="false">Test build</button>
+            <button type="button" data-view-index="3" aria-pressed="false">Flags</button>
+            <button type="button" data-view-index="4" aria-pressed="false">Events</button>
+            <button type="button" data-view-index="5" aria-pressed="false">Build &amp; PDF</button>
+            <button type="button" data-view-index="6" aria-pressed="false">Slack notes</button>
+            <button type="button" data-view-index="7" aria-pressed="false">Ask</button>
+            <button type="button" data-view-index="8" aria-pressed="false">New release</button>
+          </div>
+          <figure class="dashboard-preview-frame">
+            <img id="releaseQAPreviewImage" src="./release-qa-overview.png" alt="BKEL Release QA project overview and technology stack">
+          </figure>
+          <div class="dashboard-preview-footer">
+            <p id="releaseQAPreviewPage">Overview · 1 of 9</p>
+            <nav aria-label="Release QA screen navigation">
+              <button type="button" id="previousReleaseQAView">Previous</button>
+              <button type="button" id="nextReleaseQAView">Next</button>
+            </nav>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="dashboard-preview-dialog dashboard-preview-dialog--long" id="phoneBenchPreview" aria-labelledby="phoneBenchPreviewTitle">
+        <div class="dashboard-preview-content">
+          <div class="dashboard-preview-header">
+            <div>
+              <div class="tool-card-kicker">Release &amp; Telemetry · Selected Screens</div>
+              <h2 id="phoneBenchPreviewTitle">PhoneBench</h2>
+              <p>Choose an APK or branch, select devices and tests, then review screenshots, KPIs, and coverage gaps.</p>
+            </div>
+            <button type="button" class="dashboard-preview-close" id="closePhoneBenchPreview" aria-label="Close PhoneBench preview">×</button>
+          </div>
+          <details class="dashboard-preview-details">
+            <summary>Project scope &amp; tech stack</summary>
+            <p>PhoneBench tests Android builds on emulators that match users’ phones, or on a connected phone. You drop an APK or pick a branch, and it taps through the app and checks screens, analytics events, and KPIs. You get side-by-side screenshots and a plain-language report. Running tests never needs Claude.</p>
+            <p>The gallery follows the workflow through build setup, test selection, changed-branch coverage, missing-test discovery, reusable test packs, screen specifications, and configured apps.</p>
+            <p>The tool combines Python automation with a single-file HTML, CSS, and JavaScript interface and JSON storage. Device and build tooling includes Android Emulator, adb, UI Automator, Git worktrees, Gradle, aapt, and apksigner. Reporting uses Pillow, pypdf, Markdown, and Windows OCR; checks can use Logcat events and Hex. Claude Code is optional for test generation; test execution does not require it.</p>
+            <div class="tags" aria-label="Technology stack">
+              <span class="tag">Python</span>
+              <span class="tag">HTML / CSS / JavaScript</span>
+              <span class="tag">JSON</span>
+              <span class="tag">Android Emulator</span>
+              <span class="tag">adb + UI Automator</span>
+              <span class="tag">Git worktrees + Gradle</span>
+              <span class="tag">aapt + apksigner</span>
+              <span class="tag">Pillow + pypdf</span>
+              <span class="tag">Markdown + Windows OCR</span>
+              <span class="tag">Logcat + Hex</span>
+              <span class="tag">Claude Code (optional test generation)</span>
+            </div>
+          </details>
+          <div class="dashboard-preview-views" role="group" aria-label="Choose a PhoneBench screen">
+            <button type="button" data-view-index="0" aria-pressed="true">Overview</button>
+            <button type="button" data-view-index="1" aria-pressed="false">Home</button>
+            <button type="button" data-view-index="2" aria-pressed="false">Test a build</button>
+            <button type="button" data-view-index="3" aria-pressed="false">What to test</button>
+            <button type="button" data-view-index="4" aria-pressed="false">Release or branch</button>
+            <button type="button" data-view-index="5" aria-pressed="false">Missing tests</button>
+            <button type="button" data-view-index="6" aria-pressed="false">Test packs</button>
+            <button type="button" data-view-index="7" aria-pressed="false">Screen specs</button>
+            <button type="button" data-view-index="8" aria-pressed="false">Apps</button>
+          </div>
+          <figure class="dashboard-preview-frame">
+            <img id="phoneBenchPreviewImage" src="./phonebench-overview.png" alt="PhoneBench overview and technology summary">
+          </figure>
+          <div class="dashboard-preview-footer">
+            <p id="phoneBenchPreviewPage">Overview · 1 of 9</p>
+            <nav aria-label="PhoneBench screen navigation">
+              <button type="button" id="previousPhoneBenchView">Previous</button>
+              <button type="button" id="nextPhoneBenchView">Next</button>
+            </nav>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="dashboard-preview-dialog dashboard-preview-dialog--long" id="bkelWorkLogPreview" aria-labelledby="bkelWorkLogPreviewTitle">
+        <div class="dashboard-preview-content">
+          <div class="dashboard-preview-header">
+            <div>
+              <div class="tool-card-kicker">Analytics &amp; Automation · Selected Screens</div>
+              <h2 id="bkelWorkLogPreviewTitle">BKEL Work Log Dashboard</h2>
+              <p>Follow weekly work from its summary through ticket details, connecting shipped work to releases and measured impact.</p>
+            </div>
+            <button type="button" class="dashboard-preview-close" id="closeBkelWorkLogPreview" aria-label="Close BKEL Work Log preview">×</button>
+          </div>
+          <details class="dashboard-preview-details">
+            <summary>Project scope &amp; tech stack</summary>
+            <p>Brings weekly work, shipped tickets, release associations, and impact findings into one browsable work log.</p>
+            <p>The selected views move from a week summary to the weekly log, a detailed week view, ticket-impact findings, and individual ticket details, tying delivery records to release outcomes.</p>
+            <p>Built as a static HTML, CSS, and vanilla JavaScript page with JSON loaded through Fetch. Python scripts update the data; Node.js with headless Chrome captures screenshots. The interface also uses localStorage for notes, the Clipboard API, and html2canvas. Data sources include Git merges and release tags, Trello, and Hex (Redshift SQL).</p>
+            <div class="tags" aria-label="Technology stack">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Vanilla JavaScript</span>
+              <span class="tag">JSON + Fetch</span>
+              <span class="tag">Python</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Headless Chrome</span>
+              <span class="tag">localStorage</span>
+              <span class="tag">Clipboard API</span>
+              <span class="tag">html2canvas</span>
+              <span class="tag">Trello</span>
+              <span class="tag">Hex / Redshift SQL</span>
+            </div>
+          </details>
+          <div class="dashboard-preview-views" role="group" aria-label="Choose a BKEL Work Log section">
+            <button type="button" data-view-index="0" aria-pressed="true">Overview</button>
+            <button type="button" data-view-index="1" aria-pressed="false">Weekly log</button>
+            <button type="button" data-view-index="2" aria-pressed="false">Week detail</button>
+            <button type="button" data-view-index="3" aria-pressed="false">Ticket impact</button>
+            <button type="button" data-view-index="4" aria-pressed="false">Ticket detail</button>
+          </div>
+          <figure class="dashboard-preview-frame">
+            <img id="bkelWorkLogPreviewImage" src="./bkel-work-log-overview.png" alt="BKEL Work Log overview with weekly summary and ticket counts">
+          </figure>
+          <div class="dashboard-preview-footer">
+            <p id="bkelWorkLogPreviewPage">Overview · 1 of 5</p>
+            <nav aria-label="BKEL Work Log screen navigation">
+              <button type="button" id="previousBkelWorkLogView">Previous</button>
+              <button type="button" id="nextBkelWorkLogView">Next</button>
+            </nav>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <!-- CERTIFICATIONS -->
@@ -1160,6 +1508,141 @@
             if (match) card.classList.add('is-visible');
           });
         });
+      });
+
+      function setupDashboardGallery({
+        dialogId, openButtonId, closeButtonId, imageId, pageId, previousButtonId, nextButtonId, views,
+      }) {
+        const dialog = document.getElementById(dialogId);
+        const openButton = document.getElementById(openButtonId);
+        const image = document.getElementById(imageId);
+        const page = document.getElementById(pageId);
+        const viewButtons = Array.from(dialog.querySelectorAll('[data-view-index]'));
+        let activeView = 0;
+
+        function selectView(index) {
+          activeView = (index + views.length) % views.length;
+          const view = views[activeView];
+          image.src = view.file;
+          image.alt = view.alt;
+          page.textContent = `${view.name} · ${activeView + 1} of ${views.length}`;
+          viewButtons.forEach((button, buttonIndex) => {
+            button.setAttribute('aria-pressed', String(buttonIndex === activeView));
+          });
+        }
+
+        openButton.addEventListener('click', () => {
+          selectView(0);
+          dialog.showModal();
+        });
+        document.getElementById(closeButtonId).addEventListener('click', () => dialog.close());
+        document.getElementById(previousButtonId).addEventListener('click', () => selectView(activeView - 1));
+        document.getElementById(nextButtonId).addEventListener('click', () => selectView(activeView + 1));
+        dialog.addEventListener('close', () => openButton.focus());
+        viewButtons.forEach(button => {
+          button.addEventListener('click', () => selectView(Number(button.dataset.viewIndex)));
+        });
+        dialog.addEventListener('click', event => {
+          if (event.target === dialog) dialog.close();
+        });
+      }
+
+      setupDashboardGallery({
+        dialogId: 'dashboardPreview',
+        openButtonId: 'openDashboardPreview',
+        closeButtonId: 'closeDashboardPreview',
+        imageId: 'dashboardPreviewImage',
+        pageId: 'dashboardPreviewPage',
+        previousButtonId: 'previousDashboardView',
+        nextButtonId: 'nextDashboardView',
+        views: [
+          { name: 'Summary', file: './build-health-summary.png', alt: 'Build health summary with release status, product health, and engagement overview' },
+          { name: 'Overview', file: './build-health-overview.png', alt: 'Release health overview with build comparisons and KPI impact flags' },
+          { name: 'Browser', file: './build-health-browser.png', alt: 'Browser engagement section with cohort and drop-off charts' },
+          { name: 'Product calendar', file: './build-health-product-calendar.png', alt: 'Product calendar section showing daily trend charts' },
+          { name: 'Cohort outcomes', file: './build-health-cohort-outcomes.png', alt: 'Cohort outcomes section with retention and revenue charts' },
+          { name: 'Devices & OS', file: './build-health-devices-os.png', alt: 'Devices and operating systems section with install distribution charts' },
+          { name: 'Screen resolution', file: './build-health-screen-resolution.png', alt: 'Screen resolution breakdown for active users' },
+        ],
+      });
+
+      setupDashboardGallery({
+        dialogId: 'releaseImpactPreview',
+        openButtonId: 'openReleaseImpactPreview',
+        closeButtonId: 'closeReleaseImpactPreview',
+        imageId: 'releaseImpactPreviewImage',
+        pageId: 'releaseImpactPreviewPage',
+        previousButtonId: 'previousReleaseImpactView',
+        nextButtonId: 'nextReleaseImpactView',
+        views: [
+          { name: 'Summary', file: './release-impact-summary.png', alt: 'Release impact dashboard summary' },
+          { name: 'Overview', file: './release-impact-overview.png', alt: 'Latest release overview with guard KPI cards and run progress' },
+          { name: 'Wins & watch', file: './release-impact-wins-watch.png', alt: 'Release impact gains and metrics to watch' },
+          { name: 'Across releases', file: './release-impact-across-releases.png', alt: 'Guard KPI changes across releases' },
+          { name: 'Release by release', file: './release-impact-release-by-release.png', alt: 'KPI changes for each release' },
+          { name: 'Ticket finder', file: './release-impact-ticket-finder.png', alt: 'Searchable and filterable release ticket findings' },
+          { name: 'Comparisons', file: './release-impact-comparisons.png', alt: 'Detailed release comparison write-ups and KPI findings' },
+          { name: 'Deep dives', file: './release-impact-deep-dives.png', alt: 'Follow-up release analysis' },
+        ],
+      });
+
+      setupDashboardGallery({
+        dialogId: 'releaseQAPreview',
+        openButtonId: 'openReleaseQAPreview',
+        closeButtonId: 'closeReleaseQAPreview',
+        imageId: 'releaseQAPreviewImage',
+        pageId: 'releaseQAPreviewPage',
+        previousButtonId: 'previousReleaseQAView',
+        nextButtonId: 'nextReleaseQAView',
+        views: [
+          { name: 'Overview', file: './release-qa-overview.png', alt: 'BKEL Release QA project overview and technology stack' },
+          { name: 'Checks', file: './release-qa-checks.jpg', alt: 'Release QA checks view for a selected release' },
+          { name: 'Test build', file: './release-qa-test-build.jpg', alt: 'Test build summary with device results and checks' },
+          { name: 'Flags', file: './release-qa-flags.jpg', alt: 'Items flagged for confirmation before release' },
+          { name: 'Events', file: './release-qa-events.jpg', alt: 'Release event changes and validation details' },
+          { name: 'Build & PDF', file: './release-qa-build-pdf.jpg', alt: 'Release build information and QA PDF link' },
+          { name: 'Slack notes', file: './release-qa-slack-notes.jpg', alt: 'Team-ready release QA notes' },
+          { name: 'Ask', file: './release-qa-ask.jpg', alt: 'Request changes or delegate work for a release' },
+          { name: 'New release', file: './release-qa-new-release.jpg', alt: 'New release QA setup dialog' },
+        ],
+      });
+
+      setupDashboardGallery({
+        dialogId: 'phoneBenchPreview',
+        openButtonId: 'openPhoneBenchPreview',
+        closeButtonId: 'closePhoneBenchPreview',
+        imageId: 'phoneBenchPreviewImage',
+        pageId: 'phoneBenchPreviewPage',
+        previousButtonId: 'previousPhoneBenchView',
+        nextButtonId: 'nextPhoneBenchView',
+        views: [
+          { name: 'Overview', file: './phonebench-overview.png', alt: 'PhoneBench overview describing its multi-device Android test workflow and stack' },
+          { name: 'Home', file: './phonebench-home.png', alt: 'PhoneBench home with build testing, release comparison, and test generation options' },
+          { name: 'Test a build', file: './phonebench-test-build.png', alt: 'Build testing setup with app, APK, device, and run results panels' },
+          { name: 'What to test', file: './phonebench-what-to-test.png', alt: 'Feature and test selection for an Android app' },
+          { name: 'Release or branch', file: './phonebench-release-or-branch.png', alt: 'Changed-branch analysis selecting tests and identifying uncovered changes' },
+          { name: 'Missing tests', file: './phonebench-missing-tests.png', alt: 'Missing test discovery and generation options' },
+          { name: 'Test packs', file: './phonebench-test-packs.png', alt: 'Manage reusable Android test packs' },
+          { name: 'Screen specs', file: './phonebench-screen-specs.png', alt: 'Manage measured and estimated device screen specifications' },
+          { name: 'Apps', file: './phonebench-apps.png', alt: 'Manage Android apps and discover screen tests' },
+        ],
+      });
+
+      setupDashboardGallery({
+        dialogId: 'bkelWorkLogPreview',
+        openButtonId: 'openBkelWorkLogPreview',
+        closeButtonId: 'closeBkelWorkLogPreview',
+        imageId: 'bkelWorkLogPreviewImage',
+        pageId: 'bkelWorkLogPreviewPage',
+        previousButtonId: 'previousBkelWorkLogView',
+        nextButtonId: 'nextBkelWorkLogView',
+        views: [
+          { name: 'Overview', file: './bkel-work-log-overview.png', alt: 'BKEL Work Log overview with weekly summary, tracked work, releases, and impact highlights' },
+          { name: 'Weekly log', file: './bkel-work-log-weekly.png', alt: 'Yearly weekly log organized by month and release' },
+          { name: 'Week detail', file: './bkel-work-log-week-detail.png', alt: 'Expanded weekly details with ticket table, impact findings, and notes' },
+          { name: 'Ticket impact', file: './bkel-work-log-ticket-impact.png', alt: 'Ticket impact table with release status and outcome headlines' },
+          { name: 'Ticket detail', file: './bkel-work-log-ticket-detail.png', alt: 'Detailed ticket outcome metrics with sample sizes and caveats' },
+        ],
       });
 
       // Copy Email + Toast
